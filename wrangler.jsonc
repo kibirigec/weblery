@@ -3,14 +3,44 @@
   "name": "weblery",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-13",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
   "services": [
-    { "binding": "WORKER_SELF_REFERENCE", "service": "weblery" }
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "weblery"
+    }
   ],
-  "images": { "binding": "IMAGES" },
-  "observability": { "enabled": true }
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    {
+      "pattern": "weblery.com/*",
+      "zone_name": "weblery.com"
+    },
+    {
+      "pattern": "www.weblery.com/*",
+      "zone_name": "weblery.com"
+    },
+    {
+      "pattern": "us.weblery.com",
+      "custom_domain": true,
+      "zone_name": "weblery.com"
+    },
+    {
+      "pattern": "ae.weblery.com",
+      "custom_domain": true,
+      "zone_name": "weblery.com"
+    }
+  ]
 }

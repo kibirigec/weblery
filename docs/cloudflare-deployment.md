@@ -23,7 +23,7 @@ The dashboard Worker name must match `name` in `wrangler.jsonc` and the `WORKER_
 
 ## Domains and runtime settings
 
-After the Worker deploys successfully, add the existing website hostnames as Worker custom domains: `weblery.com`, `us.weblery.com`, `ae.weblery.com`, and `www.weblery.com` if used. The requested hostname determines the region. The workers.dev preview defaults to Uganda; canonical URLs intentionally point to the production domains.
+The deployed configuration routes `weblery.com/*` and `www.weblery.com/*` to the Worker in front of the existing proxied Pages DNS records. `us.weblery.com` and `ae.weblery.com` are Worker custom domains. These routes are declared in `wrangler.jsonc` so future deploys preserve them. The requested hostname determines the region. The workers.dev preview defaults to Uganda; canonical URLs intentionally point to the production domains.
 
 Configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as Worker runtime secrets if the Telegram endpoint is used. Local `.env.local` and `.dev.vars` values are not committed. The current normal contact submission is still a simulation; adding secrets alone does not connect that button.
 
@@ -70,3 +70,9 @@ The submitted log reported “No build command specified,” then tried to publi
 - All 11 SEO test groups pass against the local Cloudflare runtime. Requests simulate production Host and HTTPS forwarding headers.
 - ESLint: zero errors, 14 legacy animation/form warnings under the upgraded rules.
 - Dependencies are pinned to Next.js 16.4.5, OpenNext 1.21.0 and Wrangler 4.173.1.
+
+## Live routing
+
+The `weblery` Worker was deployed on December 13, 2026. The root domain and `www` run through Worker routes; US and UAE run through Worker custom domains. The former Pages project's production and preview automatic builds are disabled, avoiding repeated static-export failures. The project and its prior deployments remain intact.
+
+Connecting GitHub automatic builds for the Worker still requires dashboard access or an API token with Workers Builds Configuration permission; the existing Wrangler OAuth session can deploy Workers but does not have that permission.

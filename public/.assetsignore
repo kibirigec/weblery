@@ -3,3 +3,6 @@
 
 # Legacy video segments are not referenced by the application.
 /streams/
+
+# macOS Finder metadata is not part of the website.
+**/.DS_Store
