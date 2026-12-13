@@ -1,0 +1,72 @@
+# Deploy Weblery to Cloudflare Workers
+
+This is a server-rendered Next.js application. Use **Workers**, not a static Pages project. The regional pages, metadata, sitemap, robots file and Telegram API require the Worker runtime.
+
+## Connect GitHub
+
+In Cloudflare, create a **Worker**, choose the Git repository `kibirigec/weblery`, and use:
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `weblery` |
+| Production branch | `main` |
+| Root directory | Repository root |
+| Build command | `npm run build:cloudflare` |
+| Deploy command | `npm run deploy:cloudflare` |
+| Node version | `22.23.2` (also recorded in `.node-version`) |
+
+There is no Pages build-output-directory field in this flow. `wrangler.jsonc` declares the Worker entry as `.open-next/worker.js` and static assets as `.open-next/assets`. Neither the repository root nor `.next` is a static Pages website.
+
+If the form asks for a Pages output directory, return to Workers & Pages and create a Worker rather than continuing with Pages. Changing a Pages output directory alone will not run this app.
+
+The dashboard Worker name must match `name` in `wrangler.jsonc` and the `WORKER_SELF_REFERENCE` service binding. Change both together if a different Worker name is required.
+
+## Domains and runtime settings
+
+After the Worker deploys successfully, add the existing website hostnames as Worker custom domains: `weblery.com`, `us.weblery.com`, `ae.weblery.com`, and `www.weblery.com` if used. The requested hostname determines the region. The workers.dev preview defaults to Uganda; canonical URLs intentionally point to the production domains.
+
+Configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as Worker runtime secrets if the Telegram endpoint is used. Local `.env.local` and `.dev.vars` values are not committed. The current normal contact submission is still a simulation; adding secrets alone does not connect that button.
+
+The `IMAGES` binding enables OpenNext's Cloudflare image optimization. Image transformations are subject to the account's Cloudflare Images availability and usage pricing. The self-reference service binding is used by OpenNext for same-application requests. No R2 cache bucket is required for this app's request-rendered pages.
+
+The regional routing uses Edge middleware (`src/middleware.js`) because OpenNext labels Next.js Node middleware/proxy support experimental. Its routing behavior remains the same. Next.js may print a convention-deprecation warning during builds; the Edge path remains supported in the pinned version.
+
+## Local verification
+
+Use Node 22.19 or later (prefer the version in `.node-version`):
+
+```sh
+npm ci
+npm run build:cloudflare
+npm run check:cloudflare
+npm run preview:cloudflare -- --port 3108
+```
+
+From another terminal:
+
+```sh
+SEO_TEST_URL=http://127.0.0.1:3108 npm run test:seo
+```
+
+`check:cloudflare` bundles and validates the configuration without uploading a Worker. `preview:cloudflare` starts the built application using Cloudflare's local runtime. `deploy:cloudflare` deploys the already-built output; it is intentionally a separate step so Workers Builds does not compile twice.
+
+## Why the Pages upload failed
+
+The submitted log reported “No build command specified,” then tried to publish repository files directly. It encountered `public/portfolio/blushe/desktop.mov` (30.2 MiB), exceeding the per-file limit. That video is not referenced by the current app; the Blushe gallery uses its Cloudinary MP4 instead.
+
+`public/.assetsignore` excludes the unused `.mov` and unreferenced legacy `/streams/` directory from Worker asset uploads. They remain in Git. The build only uploads generated Worker assets, not the repository or `node_modules`.
+
+## References
+
+- [OpenNext: existing Next.js application setup](https://opennext.js.org/cloudflare/get-started)
+- [OpenNext: Git-connected build and deploy commands](https://opennext.js.org/cloudflare/howtos/dev-deploy)
+- [Cloudflare: Workers build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+- [OpenNext: image optimization](https://opennext.js.org/cloudflare/howtos/image)
+
+## Verified for this integration
+
+- OpenNext/Next production build passed.
+- Wrangler upload dry-run passed with 187 deployable assets and a 1.33 MiB gzip Worker bundle. The oversized source video is ignored.
+- All 11 SEO test groups pass against the local Cloudflare runtime. Requests simulate production Host and HTTPS forwarding headers.
+- ESLint: zero errors, 14 legacy animation/form warnings under the upgraded rules.
+- Dependencies are pinned to Next.js 16.4.5, OpenNext 1.21.0 and Wrangler 4.173.1.

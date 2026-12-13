@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { MARKETS, resolveMarket } from "./config/markets";
 
-export function proxy(request) {
+export function middleware(request) {
   const url = request.nextUrl;
   const hostname = request.headers.get("host")?.split(":")[0] || url.hostname;
   if (hostname === "www.weblery.com") {

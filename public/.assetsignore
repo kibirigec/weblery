@@ -1,0 +1,5 @@
+# Unused source video; the published Blushe gallery already uses Cloudinary.
+/portfolio/blushe/desktop.mov
+
+# Legacy video segments are not referenced by the application.
+/streams/

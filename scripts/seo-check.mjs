@@ -19,7 +19,7 @@ async function read(path, market = markets[0], headers = {}) {
   return new Promise((resolve, reject) => {
     const target = new URL(`${base}${path}`);
     const transport = target.protocol === 'https:' ? https : http;
-    const req = transport.get(target, { headers: { host: market.host, 'user-agent': 'Googlebot', ...headers } }, res => {
+    const req = transport.get(target, { headers: { host: market.host, 'x-forwarded-proto': 'https', 'user-agent': 'Googlebot', ...headers } }, res => {
       let html = '';
       res.setEncoding('utf8');
       res.on('data', chunk => { html += chunk; });
