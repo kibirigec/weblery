@@ -75,4 +75,4 @@ The submitted log reported “No build command specified,” then tried to publi
 
 The `weblery` Worker was deployed on December 13, 2026. The root domain and `www` run through Worker routes; US and UAE run through Worker custom domains. The former Pages project's production and preview automatic builds are disabled, avoiding repeated static-export failures. The project and its prior deployments remain intact.
 
-Connecting GitHub automatic builds for the Worker still requires dashboard access or an API token with Workers Builds Configuration permission; the existing Wrangler OAuth session can deploy Workers but does not have that permission.
+Automatic GitHub builds are connected to `kibirigec/weblery`, production branch `main`, using `npm run build:cloudflare` and `npm run deploy:cloudflare`. Build caching is enabled and preview builds are disabled. The connection uses the owner-approved `weblery build token` created through Cloudflare. Future pushes to `main` deploy the Worker automatically; the old Pages project no longer builds on pushes.
