@@ -1,8 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    // output: 'export',
+    async redirects() {
+        return [
+            { source: '/work', destination: '/our-work', permanent: true },
+            { source: '/work/:slug', destination: '/our-work/:slug', permanent: true },
+        ];
+    },
     images: {
-        unoptimized: true,
+        formats: ["image/avif", "image/webp"],
         remotePatterns: [
             {
                 protocol: 'https',

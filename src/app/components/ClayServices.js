@@ -57,7 +57,7 @@ export default function ClayServices() {
                     </motion.div> */}
 
                             <motion.h2
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={false}
                                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                                 transition={{ duration: 0.8 }}
                                 className="text-title md:text-[38px]! font-medium text-neutral-900! mb-6 md:mb-2 max-w-2xl"
@@ -98,22 +98,29 @@ export default function ClayServices() {
                                     transition={{ duration: 0.5, delay: 0.1 * index }}
                                     className="border-b border-gray-300 last:border-0"
                                 >
-                                    <div
+                                    <h3>
+                                    <button
+                                        type="button"
+                                        aria-expanded={activeService === index}
+                                        aria-controls={`service-details-${index}`}
                                         onClick={() => setActiveService(activeService === index ? null : index)}
-                                        className={`group flex items-center justify-between cursor-pointer hover:pl-4 transition-all duration-300 ${index === 0 ? 'pb-6 md:pb-8' : 'py-6 md:py-8'}`}
+                                        className={`group w-full text-left flex items-center justify-between cursor-pointer hover:pl-4 transition-all duration-300 ${index === 0 ? 'pb-6 md:pb-8' : 'py-6 md:py-8'}`}
                                     >
-                                        <h3 className="text-subtitle-m md:text-[24px]! font-medium text-neutral-900! group-hover:text-gray-600 transition-colors">
+                                        <span className="text-subtitle-m md:text-[24px]! font-medium text-neutral-900! group-hover:text-gray-600 transition-colors">
                                             {service.title}
-                                        </h3>
-                                        <div className={`relative w-6 h-6 transition-transform duration-300 ${activeService === index ? 'rotate-180' : ''}`}>
+                                        </span>
+                                        <span className={`relative w-6 h-6 transition-transform duration-300 ${activeService === index ? 'rotate-180' : ''}`}>
                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--text-primary)]">
                                                 <polyline points="6 9 12 15 18 9"></polyline>
                                             </svg>
-                                        </div>
-                                    </div>
+                                        </span>
+                                    </button>
+                                    </h3>
 
                                     {/* Expandable Content */}
                                     <motion.div
+                                        id={`service-details-${index}`}
+                                        inert={activeService !== index ? true : undefined}
                                         initial={false}
                                         animate={{
                                             height: activeService === index ? "auto" : 0,
@@ -130,7 +137,7 @@ export default function ClayServices() {
                                             href={service.href}
                                             className="ml-2 inline-flex items-center gap-2 text-[15px] font-medium text-neutral-900 border-b border-neutral-900 pb-0.5 hover:gap-3 transition-all"
                                         >
-                                            Learn More
+                                            Explore {service.title}
                                             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
                                         </Link>
                                     </motion.div>

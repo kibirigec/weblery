@@ -127,6 +127,7 @@ function IndustryItem({ industry, projects, featuredImage }) {
                         src={featuredImage}
                         alt={industry}
                         fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         className="industry-image object-cover hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="industry-overlay absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-60"></div>
@@ -155,7 +156,7 @@ export default function WorkPage() {
 
                 <section className="w-full bg-[#020f24] pt-48 pb-32 md:pb-40 text-white global-padding rounded-none md:rounded-none">
                     <motion.h1
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                         className="text-3xl text-white! md:text-[3.5rem] leading-[1.0] tracking-tight font-medium max-w-6xl mb-6"
@@ -164,7 +165,7 @@ export default function WorkPage() {
                         We change
                     </motion.h1>
                     <motion.p
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                         className="text-title-m md:text-title font-medium text-[#86868b] max-w-xl leading-tight!"

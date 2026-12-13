@@ -10,6 +10,7 @@ export default function ClayWork() {
   const { startTransition } = useTransition();
 
   const handleProjectClick = (e, project, index) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
 
     // Find the 'h3' element within the clicked card to measure it
@@ -42,7 +43,7 @@ export default function ClayWork() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8 border-b border-[var(--border-subtle)] pb-8">
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 2.0, ease: [0.16, 1, 0.3, 1] }}
@@ -52,7 +53,7 @@ export default function ClayWork() {
             <br className="hidden lg:block" /><span className="md:hidden" aria-hidden="true">our</span><span className="hidden md:inline">Our</span> work
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 2.0, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -90,8 +91,9 @@ export default function ClayWork() {
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 z-10" />
                     <Image
                       src={project.image}
-                      alt={project.client}
+                      alt={`${project.client} — ${project.type}`}
                       fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       className="project-image object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 

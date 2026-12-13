@@ -4,11 +4,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navigation from "../components/Navigation";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { MARKETS } from "../../config/markets";
+import { useMarket } from "../../lib/market";
 import AnimatedLogo from "../components/AnimatedLogo";
 import { Menu, X } from "lucide-react";
-import { useIsUSMarket , useIsAEMarket } from "../../lib/market";
+import { useIsUSMarket, useIsAEMarket, useIsInternationalMarket } from "../../lib/market";
 
 function ContactFormContent() {
+    const market = MARKETS[useMarket()];
     const isUSMarketOnly = useIsUSMarket();
     const isAEMarketOnly = useIsAEMarket();
     const isUS = isUSMarketOnly || isAEMarketOnly;
@@ -92,7 +95,7 @@ function ContactFormContent() {
         const text = encodeURIComponent(
             `Name: ${formData.firstName}\nPhone: ${formData.phone}\nService: ${formData.service}\nEmail: ${formData.email}\n\nProject Description:\n${formData.message}`
         );
-        const targetNumber = isUS ? "16502507193" : "256746642075";
+        const targetNumber = market.telephone.replace("+", "");
         window.open(`https://wa.me/${targetNumber}?text=${text}`, "_blank");
     };
 
@@ -247,7 +250,8 @@ function ContactFormContent() {
 }
 
 export default function ContactPage() {
-    const isUS = useIsUSMarket() || useIsAEMarket();
+    const market = MARKETS[useMarket()];
+    const isUS = useIsInternationalMarket();
 
     return (
         <div className="bg-[#EAEAEA] h-screen w-full text-black flex flex-col md:flex-row font-sans overflow-hidden">
@@ -327,7 +331,7 @@ export default function ContactPage() {
                     {/* We'd love to hear from you */}
                     <div>
                         <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={false}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1.2 }}
                             className="text-white text-3xl md:text-5xl lg:text-[5rem] leading-[1.1] font-medium tracking-tight font-serif"
@@ -345,8 +349,8 @@ export default function ContactPage() {
                     >
                         <div className="flex flex-col text-left">
                             <p className="text-white mb-1 uppercase tracking-widest text-[10px]">Call : </p>
-                            <a href={isUS ? "tel:+16502507193" : "tel:0746642075"} className="text-[#1E4ED8] hover:text-blue-500 transition-colors">
-                                <span className="border-b border-dotted border-[#1E4ED8] text-[16px]">{isUS ? "1 650 250 7193" : "0746642075"}</span>
+                            <a href={`tel:${market.telephone}`} className="text-[#1E4ED8] hover:text-blue-500 transition-colors">
+                                <span className="border-b border-dotted border-[#1E4ED8] text-[16px]">{market.phoneLabel}</span>
                             </a>
                         </div>
                         <div className="flex flex-col text-right">
@@ -362,8 +366,8 @@ export default function ContactPage() {
                 <div className="z-10 hidden md:flex flex-row gap-32 text-sm font-medium tracking-wide text-gray-400 mt-auto pt-12 w-full justify-center text-start ">
                     <div className="flex flex-col text-left">
                         <p className="text-white mb-1 uppercase tracking-widest text-[10px]">Call : </p>
-                        <a href={isUS ? "tel:+16502507193" : "tel:0746642075"} className="text-[#1E4ED8] hover:text-blue-500 transition-colors">
-                            <span className="border-b border-dotted border-[#1E4ED8] text-[20px]">{isUS ? "1 650 250 7193" : "0746642075"}</span>
+                        <a href={`tel:${market.telephone}`} className="text-[#1E4ED8] hover:text-blue-500 transition-colors">
+                            <span className="border-b border-dotted border-[#1E4ED8] text-[20px]">{market.phoneLabel}</span>
                         </a>
                     </div>
                     <div className="flex flex-col text-left">

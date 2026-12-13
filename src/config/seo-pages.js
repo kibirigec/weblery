@@ -1,0 +1,17 @@
+export const SEO_PAGES = {
+  "/": { title: "Website Design & Digital Agency", description: "Weblery is a Kampala-based branding and UX design agency. Explore website design, social media marketing, AI automation and 3D modelling for your business." },
+  "/about": { title: "About Our Branding & UX Design Agency", description: "Meet Weblery, a Kampala-based design and technology team working remotely with businesses in Uganda, the United States and the UAE." },
+  "/services": { title: "Website Design, Marketing, AI & 3D Services", description: "Explore Weblery's website design, social media marketing, AI integration and 3D modelling services. Find the right digital solution for your business." },
+  "/services/website-design": { title: "Website Design & Development Services", name: "Website Design", description: "Custom website design and development from Weblery: responsive interfaces, UX design and business websites built around your customers and goals." },
+  "/services/social-media-marketing": { title: "Social Media Marketing & Management", name: "Social Media Marketing", description: "Build your brand's social presence with Weblery. Explore content strategy, social media management, campaign planning and audience engagement." },
+  "/services/ai-integration": { title: "AI Integration & Workflow Automation", name: "AI Integration", description: "Reduce repetitive work with Weblery's AI integration and workflow automation services. Connect business tools, automate processes and build useful assistants." },
+  "/services/3d-modelling": { title: "3D Modelling & Product Visualization", name: "3D Modelling", description: "Explore Weblery's 3D modelling services, from product renders and architectural visualization to animation and digital assets for your brand." },
+  "/our-work": { title: "Website Design & Digital Project Portfolio", description: "Explore Weblery's website and digital projects for hospitality, events, automotive, restaurants and online retail. See our approach and project deliverables." },
+  "/pricing": { title: "Website Design Packages & Pricing", description: "Compare Weblery website packages, included features and delivery options. Choose a starting point for your website or discuss a custom project." },
+  "/contact": { title: "Contact Weblery About Your Project", description: "Discuss your website, social media, AI automation or 3D project with Weblery. Send a brief or start a conversation by phone, email or WhatsApp." },
+  "/privacy": { title: "Privacy Policy", description: "Read how Weblery collects, uses and protects information shared through its website and services." },
+  "/terms": { title: "Terms of Service", description: "Read Weblery's terms covering project proposals, payments, intellectual property and use of our digital services." },
+  "/onboarding": { title: "Build Your Project Quote", description: "Choose Weblery services and prepare a project brief for a tailored quote.", noindex: true },
+  "/onboarding/confirmation": { title: "Project Request Confirmation", description: "Your Weblery project request summary and next steps.", noindex: true },
+  "/visual-lab": { title: "Visual Lab", description: "Weblery's internal design system preview.", noindex: true },
+};

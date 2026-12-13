@@ -5,6 +5,19 @@ import { useRef, useState, useEffect } from 'react';
 
 export default function ClayShowreel() {
   const containerRef = useRef(null);
+  const [playVideo, setPlayVideo] = useState(false);
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setPlayVideo(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -32,7 +45,10 @@ export default function ClayShowreel() {
         {/* The Actual Showreel Video background */}
         <video
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 md:group-hover:opacity-80"
-          src="https://res.cloudinary.com/dz2o14lnf/video/upload/v1758726612/18069232-uhd_3840_2160_24fps_cq0q5f.mp4"
+          src={playVideo ? "https://res.cloudinary.com/dz2o14lnf/video/upload/w_1280,q_auto/v1758726612/18069232-uhd_3840_2160_24fps_cq0q5f.mp4" : undefined}
+          preload="none"
+          poster="https://res.cloudinary.com/dz2o14lnf/video/upload/so_0,w_1280,q_auto,f_auto/v1758726612/18069232-uhd_3840_2160_24fps_cq0q5f.jpg"
+          aria-label="Weblery digital design showreel"
           autoPlay loop muted playsInline
         />
 

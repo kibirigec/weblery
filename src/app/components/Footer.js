@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { useIsUSMarket , useIsAEMarket } from "../../lib/market";
+import { MARKETS } from "../../config/markets";
+import { useMarket } from "../../lib/market";
 
 const FooterLink = ({
   href,
@@ -19,9 +21,9 @@ const FooterLink = ({
 );
 
 export default function Footer() {
-  const isUSMarketOnly = useIsUSMarket();
-  const isAEMarketOnly = useIsAEMarket();
-  const isUS = isUSMarketOnly || isAEMarketOnly;
+  const pathname = usePathname();
+  const marketKey = useMarket();
+  const market = MARKETS[marketKey];
   const sections = [
     {
       title: "Company",
@@ -50,9 +52,9 @@ export default function Footer() {
       title: "Contact",
       links: [
         { name: "hello@weblery.com", href: "mailto:hello@weblery.com" },
-        { 
-          name: isAEMarketOnly ? "+971 50 123 4567" : (isUSMarketOnly ? "1 650 250 7193" : "+256 746 642 075"), 
-          href: isAEMarketOnly ? "tel:+971501234567" : (isUSMarketOnly ? "tel:+16502507193" : "tel:+256746642075") 
+        {
+          name: market.phoneLabel,
+          href: `tel:${market.telephone}`
         },
       ],
     },
@@ -71,10 +73,13 @@ export default function Footer() {
             width={120}
             height={120}
             className="h-auto w-32 object-contain rounded-md"
-            priority
           />
         </div>
 
+        <p className="text-sm text-white/70 max-w-xl">Based in Kampala, Uganda. Working remotely with businesses in Uganda, the United States and the United Arab Emirates.</p>
+        <nav aria-label="Choose your region" className="mt-4 flex flex-wrap gap-4">
+          {Object.entries(MARKETS).map(([key, item]) => <a key={key} href={`${item.origin}${key === "us" && ["/pricing", "/onboarding"].includes(pathname) ? "/contact" : pathname === "/" ? "" : pathname}`} hrefLang={item.language} aria-current={key === marketKey ? "true" : undefined} className="text-sm text-white/70 hover:text-white underline">{item.label}</a>)}
+        </nav>
         {/* Divider */}
         <div className="mt-8 h-px w-full bg-white/10" />
 
@@ -106,7 +111,7 @@ export default function Footer() {
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-3 text-[12px] text-white/60">
             <span>Copyright © {year} Weblery. All rights reserved.</span>
             <span className="hidden md:inline text-white/25">|</span>
-            <span>{isUS ? "Distributed & Remote — United States" : "Kyanja, Kampala — Uganda"}</span>
+            <span>{marketKey === "ug" ? "Kyanja, Kampala — Uganda" : `Remote team serving ${market.label}`}</span>
           </div>
 
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-[12px]">

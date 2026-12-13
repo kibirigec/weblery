@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Navigation from "../components/Navigation";
-import { isUSMarket, isAEMarket } from "../../lib/market";
+import { useIsUSMarket, useIsAEMarket } from "../../lib/market";
 
 
 
@@ -121,24 +121,12 @@ const PLANS = [
 
 export default function PricingPage() {
   const router = useRouter();
-  const [isUS, setIsUS] = useState(false);
-  const [isAE, setIsAE] = useState(false);
-  const [loading, setLoading] = useState(true);
-
+  const isUS = useIsUSMarket();
+  const isAE = useIsAEMarket();
   useEffect(() => {
-    const aeMarket = isAEMarket();
-    if (isUSMarket() && !aeMarket) {
-      setIsUS(true);
-      router.replace("/contact");
-    } else {
-      setIsAE(aeMarket);
-      setLoading(false);
-    }
-  }, [router]);
-
-  if (isUS || loading) {
-    return <div className="min-h-screen bg-white" />;
-  }
+    if (isUS) router.replace("/contact");
+  }, [isUS, router]);
+  if (isUS) return null;
 
   return (
     <div className="bg-white min-h-screen text-[var(--text-main)] selection:bg-purple-600 selection:text-white">
@@ -149,7 +137,7 @@ export default function PricingPage() {
         {/* HERO SECTION */}
         <section className="mb-24 md:mb-32 flex flex-col items-center text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
             className="text-display-m md:text-display-l leading-[0.95] tracking-tight font-semibold text-[var(--text-main)] mb-12 max-w-5xl"
@@ -158,7 +146,7 @@ export default function PricingPage() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.0, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-title-m md:text-title leading-relaxed text-[var(--text-secondary)] max-w-3xl font-medium"

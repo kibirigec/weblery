@@ -71,8 +71,9 @@ export default function ClientPage({ slug }) {
                 >
                     <Image
                         src={project.image}
-                        alt={project.client}
+                        alt={`${project.client} — ${project.type}`}
                         fill
+                        sizes="100vw"
                         className="object-cover"
                         priority
                     />
@@ -172,6 +173,7 @@ export default function ClientPage({ slug }) {
                                 src={project.previewImage || (typeof project.gallery[0] === 'string' ? project.gallery[0] : project.gallery.find(g => g.type === 'desktop')?.src || project.gallery[0].src)}
                                 alt={`${project.client} gallery preview`}
                                 fill
+                        sizes="100vw"
                                 className="object-cover object-top transition-transform duration-[1.5s] ease-[0.33,1,0.68,1] group-hover:scale-105"
                             />
                         )}
@@ -227,7 +229,8 @@ export default function ClientPage({ slug }) {
                     <div id="next-project-link" className="border-t border-gray-200 pt-32 pb-32">
                         <div
                             onClick={(e) => {
-                                e.preventDefault();
+                                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
 
                                 // 1. Target the specific Text Element, not the container
                                 const titleElement = e.currentTarget.querySelector('.next-project-name');

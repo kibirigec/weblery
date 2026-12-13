@@ -9,10 +9,10 @@ import {
 } from "motion/react";
 import { useRef, useMemo, useEffect, useState } from  'react'
 import Link from 'next/link';
-import { useIsUSMarket , useIsAEMarket } from "../../lib/market";
+import { useIsInternationalMarket } from "../../lib/market";
 
 export default function ServiceHero({ service, onOpenModal }) {
-  const isUS = useIsUSMarket() || useIsAEMarket();
+  const isUS = useIsInternationalMarket();
   const [isMobile, setIsMobile] = useState(false);
   const videoRef = useRef(null);
 

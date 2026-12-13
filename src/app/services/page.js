@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useEffect, useState } from "react";
 import Navigation from "../components/Navigation";
-import { useIsUSMarket , useIsAEMarket } from "../../lib/market";
+import { useIsInternationalMarket } from "../../lib/market";
 
 
 const SERVICES = [
@@ -211,7 +211,7 @@ function ServiceItem({ service }) {
 }
 
 export default function ServicesPage() {
-  const isUS = useIsUSMarket() || useIsAEMarket();
+  const isUS = useIsInternationalMarket();
   const router = useRouter();
 
   return (

@@ -4,9 +4,9 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { isUSMarket, isAEMarket } from "../../lib/market";
+import { useIsUSMarket, useIsAEMarket } from "../../lib/market";
 
-const WHATSAPP_NUMBER = "256700000000"; // change to your real number
+const WHATSAPP_NUMBER = "256746642075";
 
 
 const AE_ITEMS = [
@@ -269,33 +269,18 @@ const items = [
 
 export default function QuoteBuilder() {
     const router = useRouter();
-    const [isUS, setIsUS] = useState(false);
-    const [isAE, setIsAE] = useState(false);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const aeMarket = isAEMarket();
-        if (isUSMarket() && !aeMarket) {
-            setIsUS(true);
-            router.replace("/contact");
-        } else {
-            setIsAE(aeMarket);
-            setLoading(false);
-        }
-    }, [router]);
+    const isUS = useIsUSMarket();
+    const isAE = useIsAEMarket();
+    useEffect(() => { if (isUS) router.replace("/contact"); }, [isUS, router]);
 
     const [selected, setSelected] = useState({});
     const [contact, setContact] = useState({ name: "", phone: "" });
     const [errors, setErrors] = useState({});
     const [activeCategory, setActiveCategory] = useState(isAE ? "Website & WebApp Design" : "Website Design");
-    // keep them in sync if isAE loads slightly later
-    useEffect(() => {
-        if (isAE && activeCategory === "Website Design") setActiveCategory("Website & WebApp Design");
-    }, [isAE]);
     const [adBudget, setAdBudget] = useState("");
     const [showAdInfo, setShowAdInfo] = useState(false);
 
-    if (isUS || loading) {
+    if (isUS) {
         return <div className="min-h-screen bg-white" />;
     }
 

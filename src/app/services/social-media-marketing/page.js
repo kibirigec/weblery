@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import FaqSection from "../../components/FaqSection";
+import { SERVICE_FAQS } from "../../../config/faqs";
 import Navigation from "../../components/Navigation";
 import StickySection from "../../components/StickySection";
 import AnimatedLogo from "../../components/AnimatedLogo";
@@ -93,7 +95,7 @@ export default function SocialMediaPage() {
                     </h1>
 
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.0, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                         className="text-title-m md:text-title leading-tight! text-[var(--text-secondary)] max-w-4xl font-medium"
@@ -198,6 +200,7 @@ export default function SocialMediaPage() {
                     </div>
                 </div>
 
+            <FaqSection items={SERVICE_FAQS["social-media-marketing"]} />
             </main>
         </div>
     );

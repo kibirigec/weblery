@@ -1,10 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useIsUSMarket , useIsAEMarket } from '../../lib/market';
+import { useIsInternationalMarket } from '../../lib/market';
 
 export default function ClayHero() {
-  const isUS = useIsUSMarket() || useIsAEMarket();
+  const isUS = useIsInternationalMarket();
 
   return (
     <section id="home-hero" className="relative min-h-[40vh] md:min-h-[90vh] flex flex-col justify-center overflow-hidden bg-[var(--bg-page)] pt-32 pb-12 md:pt-20 md:pb-0">
@@ -12,7 +12,7 @@ export default function ClayHero() {
         <div className="max-w-[100%]">
           <motion.h1
             className="hero-title text-display-m md:text-7xl! text-black text-left leading-tight! tracking-tighter! md:leading-[1.1]!"
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -21,6 +21,9 @@ export default function ClayHero() {
             <br className="block md:hidden" />
             {isUS ? "branding & UX design agency" : "and UX design agency"}
           </motion.h1>
+          <p className="mt-8 max-w-2xl text-body-m md:text-body text-[var(--text-secondary)]">
+            Based in Kampala, Uganda, we design websites, manage social media, build AI automations and create 3D visuals. We work remotely with businesses in Uganda, the United States and the UAE.
+          </p>
         </div>
       </div>
 

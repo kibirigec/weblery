@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import FaqSection from "../../components/FaqSection";
+import { SERVICE_FAQS } from "../../../config/faqs";
 import Navigation from "../../components/Navigation";
 import StickySection from "../../components/StickySection";
 import Link from "next/link";
@@ -52,7 +54,7 @@ export default function AIIntegrationPage() {
                     </h1>
 
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.0, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                         className="text-title-m md:text-title leading-relaxed text-[var(--text-secondary)] max-w-4xl font-medium"
@@ -165,6 +167,7 @@ export default function AIIntegrationPage() {
                     </div>
                 </div>
 
+            <FaqSection items={SERVICE_FAQS["ai-integration"]} />
             </main>
         </div>
     );

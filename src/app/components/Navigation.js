@@ -5,11 +5,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AnimatedLogo from "./AnimatedLogo";
-import { useIsUSMarket , useIsAEMarket } from "../../lib/market";
+import { useIsUSMarket, useIsInternationalMarket } from "../../lib/market";
 
 export default function Navigation() {
     const isUSMarketOnly = useIsUSMarket();
-    const isUS = isUSMarketOnly || useIsAEMarket();
+    const isUS = useIsInternationalMarket();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isHidden, setIsHidden] = useState(false);
     const { scrollY } = useScroll();

@@ -4,12 +4,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Navigation from "../components/Navigation";
 import Link from "next/link";
 import { useRef } from "react";
-import { useIsUSMarket , useIsAEMarket } from "../../lib/market";
+import { useIsInternationalMarket } from "../../lib/market";
 
 import StickySection from "../components/StickySection";
 
 export default function AboutPage() {
-    const isUS = useIsUSMarket() || useIsAEMarket();
+    const isUS = useIsInternationalMarket();
     const containerRef = useRef(null);
 
     return (
@@ -21,7 +21,7 @@ export default function AboutPage() {
                 {/* HERO SECTION (DARK) */}
                 <section className="w-full bg-[#020f24] pt-48 pb-32 md:pb-40 text-white global-padding rounded-none md:rounded-none">
                     <motion.h1
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
                         className="text-3xl text-white! md:text-[3.5rem] leading-[1.0] tracking-tight font-medium max-w-6xl mb-12 md:mb-16"
@@ -72,7 +72,7 @@ export default function AboutPage() {
                     {/* LOCATION / GALLERY */}
                     <div className="mb-24 md:mb-40">
                         <motion.h2
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={false}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}

@@ -2,10 +2,10 @@
 
 import Navigation from "../components/Navigation";
 import { motion } from "framer-motion";
-import { useIsUSMarket , useIsAEMarket } from "../../lib/market";
+import { useIsInternationalMarket } from "../../lib/market";
 
 export default function TermsOfService() {
-    const isUS = useIsUSMarket() || useIsAEMarket();
+    const isUS = useIsInternationalMarket();
     return (
         <div className="bg-white min-h-screen text-[var(--text-main)] selection:bg-black selection:text-white">
             <Navigation />
