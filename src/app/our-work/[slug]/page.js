@@ -5,7 +5,7 @@ import PageSchema from "../../components/PageSchema";
 import Image from "next/image";
 import { Reveal } from "../../components/Motion";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CircleCheck } from "lucide-react";
 import Gallery from "./Gallery";
 import Closing from "../../components/Closing";
 import PageIntro from "../../components/PageIntro";
@@ -42,14 +42,16 @@ export default async function Page({ params }) {
       <Reveal as="section" className="case-info split">
         <div>
           <h2>{project.design}</h2>
-          <ul>{project.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
-        </div>
-        <div>
           <p>{project.fullDescription}</p>
           <Link className="text-link" href="/services/website-design">How we design websites <ArrowUpRight /></Link>
           {project.link && !project.underMaintenance &&
             <a className="text-link" href={project.link} target="_blank" rel="noopener noreferrer">Visit website <ArrowUpRight /></a>}
         </div>
+        <ul className="feature-list" aria-label="Project deliverables">
+          {project.deliverables.map(item => <li className="feature-card" key={item}>
+            <CircleCheck aria-hidden="true" />{item}
+          </li>)}
+        </ul>
       </Reveal>
       <Reveal>
         <Link className="next-project" href={`/our-work/${next.slug}`}>

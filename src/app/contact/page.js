@@ -1,5 +1,6 @@
 import PageSchema from "@/app/components/PageSchema";
-import { ArrowUpRight } from "lucide-react";
+import FeatureList from "../components/FeatureList";
+import { ArrowUpRight, ClipboardCheck, FileText, MessagesSquare } from "lucide-react";
 import { getMarket, pageMetadata } from "@/lib/seo";
 import { chatUrl } from "@/lib/whatsapp";
 import { SERVICES } from "@/config/enquiry";
@@ -14,9 +15,9 @@ export function generateMetadata() {
 }
 
 const nextSteps = [
-  ["A quick conversation", "We’ll ask what customers need from you and where they tend to get stuck. A link or an example message is enough to get started."],
-  ["A clear proposal", "You’ll see the pages, conversations and integrations we recommend, along with a price and a delivery plan."],
-  ["Your go-ahead", "Review the proposal, ask questions or adjust the scope. Work starts once we agree on what to build."],
+  [MessagesSquare, "A quick conversation", "We’ll ask what customers need from you and where they tend to get stuck. A link or an example message is enough to get started."],
+  [FileText, "A clear proposal", "You’ll see the pages, conversations and integrations we recommend, along with a price and a delivery plan."],
+  [ClipboardCheck, "Your go-ahead", "Review the proposal, ask questions or adjust the scope. Work starts once we agree on what to build."],
 ];
 
 export default async function Contact({ searchParams }) {
@@ -40,17 +41,9 @@ export default async function Contact({ searchParams }) {
       <Brief key={service} initialService={service} direct={direct} />
       <noscript><style>{".brief {display:none}"}</style></noscript>
     </section>
-    <section className="shell section enquiry-notes">
+    <section className="shell section split steps enquiry-notes">
       <Reveal as="h2">What happens next?</Reveal>
-      <div className="process-grid">
-        {nextSteps.map(([title, description], i) => (
-          <Reveal key={title} as="article" delay={i * 0.08}>
-            <span>0{i + 1}</span>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </Reveal>
-        ))}
-      </div>
+      <FeatureList items={nextSteps} />
     </section>
   </>;
 }

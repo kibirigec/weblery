@@ -1,7 +1,8 @@
 import PageSchema from "@/app/components/PageSchema";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import FeatureList from "../components/FeatureList";
+import { ArrowUpRight, MessageCircleQuestion, MessagesSquare, Moon, SlidersHorizontal, Smartphone } from "lucide-react";
 import { getMarket, pageMetadata } from "@/lib/seo";
 import { REGIONS } from "@/config/regions";
 import { Reveal } from "../components/Motion";
@@ -32,22 +33,26 @@ export default async function About() {
       ))}
     </div>
     <section className="shell split section steps">
-      <Reveal><h2>Working with us.</h2><p className="step-intro">{region.location}</p></Reveal>
+      <Reveal className="step-introduction"><h2>Working with us.</h2><p className="step-intro">{region.location}</p></Reveal>
       <div>
-        <Reveal as="article"><h3>Start with a real question.</h3><p>What do customers ask before they book, buy or visit? We use those conversations to decide what goes on your site and what WhatsApp can handle.</p></Reveal>
-        <Reveal as="article"><h3>Try it before we launch.</h3><p>Review the pages on your own phone or test the replies with messages your customers actually send. We refine the details together.</p></Reveal>
-        <Reveal as="article"><h3>Take the controls.</h3><p>We walk your team through the finished setup, from updating content to stepping into a live conversation.</p></Reveal>
+        <FeatureList items={[
+          [MessageCircleQuestion, "Start with a real question.", "What do customers ask before they book, buy or visit? We use those conversations to decide what goes on your site and what WhatsApp can handle."],
+          [Smartphone, "Try it before we launch.", "Review the pages on your own phone or test the replies with messages your customers actually send. We refine the details together."],
+          [SlidersHorizontal, "Take the controls.", "We walk your team through the finished setup, from updating content to stepping into a live conversation."],
+        ]} />
         <Link className="text-link" href="/services">See our services <ArrowUpRight /></Link>
       </div>
     </section>
     <SelectedWork />
-    <section className="shell section split studio-note">
+    <section className="shell section split steps">
       <Reveal as="h2">Why websites and WhatsApp?</Reveal>
-      <Reveal delay={0.1}>
-        <p>A guest sees a room online at ten at night. They want to know if it’s free on Friday. By the time someone replies in the morning, they may have booked somewhere else.</p>
-        <p>That gap is why we work on both sides of the conversation. The website helps someone choose. WhatsApp lets them ask the last question while they’re still interested.</p>
+      <div>
+        <FeatureList items={[
+          [Moon, "A question at 10 pm", "A guest sees a room online at ten at night. They want to know if it’s free on Friday. By the time someone replies in the morning, they may have booked somewhere else."],
+          [MessagesSquare, "A reply while they’re deciding", "That gap is why we work on both sides of the conversation. The website helps someone choose. WhatsApp lets them ask the last question while they’re still interested."],
+        ]} />
         <Link className="text-link" href="/services/whatsapp-automation">Try an after-hours reply <ArrowUpRight /></Link>
-      </Reveal>
+      </div>
     </section>
     <Closing />
   </>;

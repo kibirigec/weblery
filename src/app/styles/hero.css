@@ -68,10 +68,10 @@
 }
 .ribbon-controls button:hover { background: var(--sky); }
 .ribbon-controls button svg { width: 19px; height: 19px; }
-.ribbon-controls .text-link { margin-left: 18px; }
+.ribbon > .text-link { margin: 20px auto 0; }
 @media (scripting: none) {
   .ribbon-controls button { display: none; }
-  .ribbon-controls .text-link { margin: 0; }
+  .ribbon > .text-link { margin-top: 0; }
 }
 
 @media (max-width: 900px) {
@@ -90,7 +90,7 @@
   .ribbon { padding-top: 22px; margin-top: -22px; }
   .ribbon-inner { width: 62vw; }
   .ribbon-controls { margin-top: 48px; gap: 4px; }
-  .ribbon-controls .text-link { font-size: 16px; margin-left: 10px; }
+  .ribbon > .text-link { font-size: 16px; margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-symbol, .hero-symbol:hover { transform: rotate(var(--tilt)); scale: 1; }

@@ -96,7 +96,7 @@ export default function ProjectRibbon({ slides }) {
         onClick={() => setPlayback(!playing)}>{playing ? <Pause /> : <Play />}</button>
       <button type="button" aria-label="Next website" onClick={() => step(1)}><ArrowRight /></button>
       <span className="sr-only" aria-live={autoplay ? "off" : "polite"}>{slides[active].client}</span>
-      <Link className="text-link" href="/our-work">Explore our work <ArrowUpRight /></Link>
     </div>
+    <Link className="text-link" href="/our-work">Explore our work <ArrowUpRight /></Link>
   </section>;
 }

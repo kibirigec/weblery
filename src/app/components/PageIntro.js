@@ -71,7 +71,7 @@ export function HeroTitle({ lines }) {
 export default function PageIntro({ title, children, label, actions }) {
   return <header className="page-intro shell">
     {label && <div className="page-label">{label}</div>}
-    {title && <HeroTitle lines={Array.isArray(title) ? title : title.split(" ")} />}
+    <HeroTitle lines={Array.isArray(title) ? title : title.split(" ")} />
     {children && <HeroCopy>{children}</HeroCopy>}
     {actions}
   </header>;

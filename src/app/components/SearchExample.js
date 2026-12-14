@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Search, MessageCircleQuestion, BookOpen, Globe } from "lucide-react";
 import { motion } from "motion/react";
@@ -33,7 +33,15 @@ const examples = {
 export default function SearchExample({ market, photo }) {
   const [active, setActive] = useState(0);
   const quiet = useQuiet();
-  return <Reveal as="section" className="shell section search-story">
+  const preview = useRef(null);
+  function selectExample(index) {
+    setActive(index);
+    if (preview.current.getBoundingClientRect().top < 0) {
+      preview.current.scrollIntoView({ block: "center", behavior: quiet ? "instant" : "smooth" });
+    }
+  }
+
+  return <Reveal as="section" className="shell section split search-story">
     <div>
       <h2>One business, three ways to find it.</h2>
       <div className="search-modes" role="group" aria-label="Search examples">
@@ -42,25 +50,37 @@ export default function SearchExample({ market, photo }) {
           {name}
         </button>)}
       </div>
-      {modes.map(([name, title, description], i) =>
-        <Swap key={name + (active === i)} className={i === active ? "search-description" : "search-inactive"}>
-          <h3>{title}</h3><p>{description}</p>
-        </Swap>
-      )}
-    </div>
-    <div className="search-visual">
-      <div className="search-window" aria-live="polite" aria-atomic="true" data-nosnippet="">
-        <div className="search-caption"><Globe size={18} /> Illustrative example</div>
-        {examples[market].map(([query, heading, body], i) => {
-          const [name, , , Icon] = modes[i];
-          return <Swap key={name + (active === i)} className={i === active ? "search-result" : "search-inactive"}>
-            <div className="example-query"><Icon size={19} />{query}</div>
-            {i === active && <Image src={photo} width={680} height={240} sizes="(max-width: 800px) 80vw, 39vw" alt="" />}
-            <h3>{heading}</h3>
-            <p>{body}</p>
-          </Swap>;
-        })}
+      <div ref={preview} className="search-visual">
+        <div className="search-window" aria-live="polite" aria-atomic="true" data-nosnippet="">
+          <div className="search-caption"><Globe size={18} /><span>{modes[active][0]} ·</span> Illustrative example</div>
+          {examples[market].map(([query, heading, body], i) => {
+            const [name, , , Icon] = modes[i];
+            return <Swap key={name + (active === i)} className={i === active ? "search-result" : "search-inactive"}>
+              <div className="example-query"><Icon size={19} />{query}</div>
+              <div className="search-photo">
+                {i === active && <Image src={photo} fill sizes="(max-width: 800px) 80vw, 34vw" alt="" />}
+              </div>
+              <h3>{heading}</h3>
+              <p>{body}</p>
+            </Swap>;
+          })}
+        </div>
       </div>
+    </div>
+    <div className="feature-list">
+      {modes.map(([name, title, description, Icon], i) => (
+        <article className="feature-card" key={name}>
+          <Icon aria-hidden="true" />
+          <div>
+            <h3>
+              <button type="button" aria-pressed={active === i} onClick={() => selectExample(i)}>
+                {title} <span>{name}</span>
+              </button>
+            </h3>
+            <p>{description}</p>
+          </div>
+        </article>
+      ))}
     </div>
   </Reveal>;
 }

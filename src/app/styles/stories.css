@@ -82,23 +82,32 @@
 }
 
 /* What each search experience can look like */
-.search-story { display: grid; grid-template-columns: 1fr 1.2fr; gap: 7%; align-items: center; }
-.search-modes { display: flex; gap: 6px; margin: clamp(24px,3vw,44px) 0 24px; }
+.search-story { align-items: center; }
+.search-story .feature-card { position: relative; transition: background-color .28s, box-shadow .28s; }
+.search-story .feature-card button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; text-align: left; }
+.search-story .feature-card button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.search-story .feature-card button span { font-size: 14px; font-weight: 400; letter-spacing: .01em; color: var(--accent); }
+.search-story .feature-card:has(button[aria-pressed="true"]) { background-color: #dcefff; box-shadow: inset 0 0 0 1px #b6dcff; }
+.search-story .feature-card:has(button[aria-pressed="false"]:hover) { background-color: #e5f3ff; }
+.search-modes { display: none; gap: 6px; margin-top: 24px; }
 .search-modes button { position: relative; isolation: isolate; padding: 12px 24px; border-radius: 40px; color: var(--muted); }
 .search-modes button:hover { background: var(--mist); }
 .search-modes button[aria-pressed="true"] { color: var(--ink); }
 .search-modes span { z-index: -1; position: absolute; inset: 0; border-radius: inherit; background: var(--sky); }
-.search-description { min-height: 9em; }
-.search-inactive { display: none; }
-.search-description h3 { font-size: clamp(27px,2.2vw,40px); letter-spacing: -.045em; }
-.search-description p { max-width: 35ch; margin-top: 14px; font-size: clamp(18px,1.45vw,24px); color: var(--muted); text-wrap: pretty; }
-.search-visual { padding: clamp(24px,4.5vw,80px); background: var(--mist); border-radius: 26px; }
-.search-window { background: white; margin: 0 auto; padding: clamp(20px,2.5vw,40px); border-radius: 20px; box-shadow: 0 14px 54px #28558218; min-height: clamp(410px,31vw,516px); }
+.search-visual { margin-top: clamp(24px,2.5vw,44px); padding: clamp(14px,1.35vw,24px); background: var(--mist); border-radius: 26px; }
+/* Size the preview to its longest example so switching modes never moves the controls. */
+.search-window {
+  display: grid; grid-template-columns: minmax(0,1fr); padding: clamp(20px,2vw,32px);
+  background: white; border-radius: 16px; box-shadow: 0 14px 54px #28558218;
+}
+.search-result, .search-inactive { grid-area: 2 / 1; }
+.search-inactive { visibility: hidden; }
 .search-caption, .example-query { display: flex; align-items: center; gap: 9px; font-size: 15px; }
 .search-caption { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
 .example-query { border: 1px solid var(--line); box-shadow: 0 4px 10px #2855820d; border-radius: 30px; line-height: 1.25; padding: 13px 16px; }
 .example-query svg { flex-shrink: 0; color: var(--accent); }
-.search-window img { width: 100%; height: clamp(96px,9vw,162px); object-fit: cover; border-radius: 12px; margin: 20px 0; }
+.search-photo { position: relative; height: clamp(96px,9vw,162px); margin: 20px 0; }
+.search-photo img { object-fit: cover; border-radius: 12px; }
 .search-window h3 { font-size: clamp(21px,1.7vw,31px); color: var(--accent); letter-spacing: -.04em; line-height: 1.16; }
 .search-window p { font-size: clamp(15px,1.2vw,19px); margin-top: 10px; color: var(--muted); }
 
@@ -110,7 +119,7 @@
 .after-intro h2 { margin: 26px 0; max-width: 12ch; font-size: clamp(44px,5.5vw,90px); }
 .after-intro p { max-width: 36ch; font-size: clamp(17px,1.45vw,24px); text-wrap: pretty; }
 .after-hours .chat-scene { background: transparent; padding: 0; }
-.step-introduction { position: sticky; top: 10vh; }
+.step-introduction { position: sticky; top: 10vh; align-self: start; }
 .handoff { margin-top: 40px; background: var(--mist); border-radius: 24px; padding: clamp(22px,2.5vw,42px); }
 .handoff span { justify-content: space-between; color: var(--accent); }
 .handoff h3 { margin: 22px 0; letter-spacing: -.045em; font-size: clamp(26px,2.2vw,37px); }
@@ -125,9 +134,7 @@
   .after-intro h2 { margin: 18px 0; }
   .after-intro p { max-width: none; }
   .step-introduction { position: static; }
-  .search-description { min-height: 7.3em; }
-  .search-description p { margin-top: 10px; }
-  .search-window { max-width: 450px; min-height: 405px; }
+  .search-modes { display: flex; }
   .search-visual { padding: 18px; border-radius: 22px; }
   .search-modes button { padding-inline: 20px; }
 }
@@ -145,8 +152,6 @@
 .studio-photos > div { aspect-ratio: .72; }
 .studio-photos > div:nth-child(2) { aspect-ratio: 1.36; }
 .studio-photos img, .process-image img, .case-photo img { object-fit: cover; }
-.studio-note p { font-size: clamp(20px,1.8vw,30px); letter-spacing: -.035em; text-wrap: pretty; margin-bottom: 24px; }
-.studio-note .text-link { margin-top: 36px; }
 .process-grid { margin-top: clamp(36px,4.5vw,72px); display: grid; gap: clamp(22px,2.6vw,42px); grid-template-columns: repeat(3, 1fr); }
 .process-grid h3 { font-size: clamp(26px,2.5vw,44px); letter-spacing: -.05em; margin: 28px 0 14px; }
 .process-grid p { color: var(--muted); font-size: clamp(17px,1.3vw,23px); text-wrap: pretty; }
@@ -154,8 +159,6 @@
 .process-image img { transition: transform .65s ease; }
 .process-notes article:hover img { transform: scale(1.045); }
 .enquiry-notes { max-width: 1250px; }
-.enquiry-notes article { border-top: 1px solid var(--line); padding-top: 22px; }
-.enquiry-notes span { color: var(--accent); font-size: 18px; }
 .brief-intro .flight { margin: 46px auto 0; width: 52%; }
 .brief-page { align-items: start; }
 .brief { min-width: 0; }
@@ -194,7 +197,9 @@
 }
 @media (scripting: none) {
   .search-modes, .work-filters, .spot-buttons, .reply-demo, .gallery-tools button, .menu-button { display: none; }
-  .search-description { margin-top: 32px; }
-  .search-inactive { display: block; margin-top: 28px; }
+  .search-story .feature-card button { pointer-events: none; }
+  .search-window { display: block; }
+  .search-caption span, .search-inactive .search-photo { display: none; }
+  .search-inactive { visibility: visible; margin-top: 28px; }
   .search-inactive h3 { font-size: 24px; margin-block: 14px; }
 }

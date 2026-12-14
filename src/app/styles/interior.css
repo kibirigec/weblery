@@ -16,7 +16,7 @@ a.page-label:hover, .page-label a:hover { text-decoration: underline; }
 .services article { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 8%; }
 .services article + article { margin-top: clamp(60px,7vw,110px); grid-template-columns: 1fr 1.2fr; }
 .services article:nth-child(even) .service-scene { order: 1; }
-.service-copy p, .steps article p, .steps .step-intro, .case-info p {
+.service-copy p, .steps .step-intro, .case-info p {
   font-size: clamp(18px,1.48vw,24px); color: var(--muted); margin-top: 24px; max-width: 40em; text-wrap: pretty;
 }
 .service-copy .text-link, .steps .text-link, .case-info .text-link { margin-top: 32px; }
@@ -33,9 +33,6 @@ a.page-label:hover, .page-label a:hover { text-decoration: underline; }
     radial-gradient(circle at 10% 50%, #85beed 2px, white 3px);
 }
 .web-screen img { object-fit: cover; object-position: top; border-radius: inherit; }
-.steps article { padding: 30px 0; border-top: 1px solid var(--line); }
-.steps article p { margin-top: 14px; font-size: clamp(17px,1.3vw,21px); }
-.steps article:last-of-type { padding-bottom: 0; }
 .work-grid { display: grid; gap: clamp(42px,5vw,76px) 32px; grid-template-columns: 1fr 1fr; }
 .project-image { position: relative; overflow: hidden; aspect-ratio: 1.38; border-radius: 20px; background: var(--mist); }
 .project-image img { object-fit: cover; transition: transform .7s cubic-bezier(.25,.7,.25,1); }
@@ -54,8 +51,8 @@ a.page-label:hover, .page-label a:hover { text-decoration: underline; }
 .gallery-frame.mobile { margin-inline: auto; max-width: 390px; }
 .case-info { margin: clamp(50px,6vw,104px) 0; }
 .case-info h2 { font-size: clamp(34px,3vw,56px); margin-bottom: 20px; }
-.case-info p { margin: 0; color: var(--ink); font-size: clamp(22px,2vw,36px); letter-spacing: -.04em; }
-.case-info li { color: var(--muted); padding-block: 4px; }
+.case-info p { margin: 0; }
+.case-info li { align-items: center; padding-block: .95em; font-size: clamp(19px,1.6vw,26px); letter-spacing: -.04em; }
 .legal { max-width: 850px; padding-top: 7vw; }
 .legal .effective { color: var(--muted); margin: 20px 0 60px; }
 .legal-body section { margin-top: 38px; }
@@ -67,7 +64,7 @@ a.page-label:hover, .page-label a:hover { text-decoration: underline; }
   .services article:nth-child(even) .service-scene { order: 0; }
   .service-scene { min-height: 0; padding: 26px 18px; border-radius: 20px; }
   .web-scene { padding: 14% 9%; }
-  .service-copy p, .steps article p, .steps .step-intro { margin-top: 18px; }
+  .service-copy p, .steps .step-intro { margin-top: 18px; }
   .steps .text-link, .service-copy .text-link { margin-top: 24px; }
   .work-grid { grid-template-columns: 1fr; }
   .gallery { border-radius: 18px; }

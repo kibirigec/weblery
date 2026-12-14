@@ -1,4 +1,5 @@
 import "./globals.css";
+import { GeistSans } from "geist/font/sans";
 import Footer from "./components/Footer";
 import { SiteMotion } from "./components/Motion";
 import Navigation from "./components/Navigation";
@@ -38,8 +39,8 @@ export default async function RootLayout({ children }) {
     ],
   };
   return (
-    <html lang={market.language} data-scroll-behavior="smooth">
-      <body className={process.env.HAS_GT_AMERICA === "true" ? "gt-america" : undefined}>
+    <html lang={market.language} className={GeistSans.variable} data-scroll-behavior="smooth">
+      <body>
         <JsonLd data={structuredData} />
         <MarketProvider market={marketKey}>
           <SiteMotion>

@@ -27,7 +27,7 @@ The deployed configuration routes `weblery.com/*` and `www.weblery.com/*` to the
 
 The three-step project brief uses `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as Worker runtime secrets. With both configured, the form confirms delivery after Telegram accepts the message. Without them, step three opens an editable WhatsApp or email draft. The visitor sends the draft in their chosen app. If direct submission fails, the draft includes the details they entered. Keep credentials in the runtime or local ignored environment files.
 
-The preview uses GT America Standard Regular and Bold when both WOFF2 files exist in `public/fonts/` with names matching `GT-America-Standard-{Regular,Bold}.woff2`. These local files are excluded from Git. For production, supply web-licensed copies during the build to use this typeface. Without them the site uses the system sans-serif stack.
+The root layout loads Geist Sans from the pinned `geist` package. Next.js bundles the variable WOFF2 file with the site and preloads it on every route. Local and Cloudflare builds use the same font.
 
 The `IMAGES` binding enables OpenNext's Cloudflare image optimization. Image transformations are subject to the account's Cloudflare Images availability and usage pricing. The self-reference service binding is used by OpenNext for same-application requests. No R2 cache bucket is required for this app's request-rendered pages.
 

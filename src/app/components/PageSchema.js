@@ -1,6 +1,5 @@
 import { getMarket, organizationId } from "@/lib/seo";
 import { MARKETS } from "@/config/markets";
-import { WEBSITE_SCOPE } from "@/config/faqs";
 import { REGIONS } from "@/config/regions";
 import { portfolioOrder } from "@/config/projects.mjs";
 import { pageInfo, SEO_PAGES } from "@/config/seo-pages";
@@ -36,8 +35,7 @@ export default async function PageSchema({ path, project }) {
     page.mainEntity = { "@id": url + "#service" };
     graph.push({
       "@type": "Service", ...page.mainEntity, url, name: info.name, serviceType: info.name,
-      description: info.service === "website" ? WEBSITE_SCOPE : info.description,
-      provider: organization, areaServed: { "@type": "Country", name: label },
+      description: info.description, provider: organization, areaServed: { "@type": "Country", name: label },
       mainEntityOfPage: { "@id": page["@id"] },
     });
   } else if (project) {
