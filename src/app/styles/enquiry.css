@@ -1,6 +1,6 @@
 .brief-page { display: grid; grid-template-columns: .85fr 1.15fr; gap: 6vw; margin-top: clamp(55px,6vw,100px); max-width: 1250px; }
 .brief-intro { padding-top: 40px; text-align: center; }
-.brief-intro p { margin: 24px auto 32px; text-wrap: pretty; max-width: 100%; }
+.brief-intro .button { margin-top: 32px; }
 .brief-intro .text-link { margin: 22px auto 0; }
 .brief { padding: clamp(28px,4vw,64px); border-radius: 32px; background: var(--mist); }
 .brief-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--muted); }
@@ -33,7 +33,7 @@
 @media (max-width: 800px) {
   .brief-page { grid-template-columns: 1fr; gap: 36px; margin-top: 30px; max-width: 560px; }
   .brief-intro { text-align: center; padding-top: 0; }
-  .brief-intro p { margin: 14px auto 22px; text-wrap: balance; }
+  .brief-intro .button { margin-top: 22px; }
   .brief-intro .text-link { display: none; }
   .brief { border-radius: 22px; padding: 24px 18px; }
   .brief h2 { margin: 26px 0 18px; }

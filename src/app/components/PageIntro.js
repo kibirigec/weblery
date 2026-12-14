@@ -48,9 +48,9 @@ function breaks(widths, maxWidth) {
   return result;
 }
 
-export function HeroCopy({ children: text, compact = false }) {
+export function HeroCopy({ children: text }) {
   const words = text.split(" ");
-  const ends = [...breaks(words.map(wordWidth), compact ? 15 : 33), words.length - 1];
+  const ends = [...breaks(words.map(wordWidth), 33), words.length - 1];
   return <p className="hero-copy">
     {ends.map((end, i) => {
       const line = words.slice(i ? ends[i - 1] + 1 : 0, end + 1).join(" ");

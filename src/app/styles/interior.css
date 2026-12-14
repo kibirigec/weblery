@@ -2,7 +2,7 @@
 .page-label { font-size: 18px; color: var(--accent); letter-spacing: -.035em; margin: 0 auto 22px; display: block; width: fit-content; }
 a.page-label:hover, .page-label a:hover { text-decoration: underline; }
 .page-intro h1, .legal h1, .brief-intro h1 { font-size: clamp(50px,7vw,112px); letter-spacing: -.075em; }
-.page-intro p, .brief-intro p { max-width: 33em; margin: 26px auto 0; text-wrap: balance; font-size: clamp(18px,1.6vw,26px); color: var(--muted); }
+.page-intro p { max-width: 33em; margin: 26px auto 0; text-wrap: balance; font-size: clamp(18px,1.6vw,26px); color: var(--muted); }
 .page-intro .hero-title { font-size: clamp(35px, 7vw, 108px); }
 .page-intro .hero-title > span:first-child:not(:only-child) { font-size: .81em; margin-bottom: .045em; }
 .hero-title > span:only-child { white-space: nowrap; }
