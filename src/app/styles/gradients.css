@@ -1,0 +1,40 @@
+/* Keep the solid palette underneath each translucent highlight. */
+:root {
+  --sky-sheen: linear-gradient(118deg, #ffffff4d, #ffffff00 46%, #238af21a);
+  --ink-sheen: linear-gradient(120deg, #4579a843, #347ac000 78%);
+}
+
+.brand span { background-image: linear-gradient(135deg, #a8dbff, #419eff); }
+.button.ink { background-image: var(--ink-sheen); }
+.button.sky, .button.light, .ribbon-controls button, .brief-progress i,
+.work-filters span, .search-modes span, .bubbles p:nth-child(even) {
+  background-image: var(--sky-sheen);
+}
+
+.web-scene, .services .chat-scene, .gallery, .search-visual, .handoff, .brief,
+.legal-body .contact-details {
+  background-image: linear-gradient(135deg, #fff4, #fff0 48%, #248fee17);
+}
+.closing {
+  background-image: linear-gradient(160deg, #ffffff61, #fff0 50%, #319afa1c);
+}
+
+/* Text keeps its normal color when clipping is unavailable or colors are forced. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (forced-colors: none) {
+    .hero-title > span:last-child, .hero-copy, .closing h2 {
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-title > span:last-child, .closing h2 {
+      background-image: linear-gradient(175deg, var(--ink) 24%, #14304f 62%, #36699b 95%);
+    }
+    .hero-copy {
+      background-image: linear-gradient(168deg, var(--muted) 24%, #164872bf);
+    }
+    .hero-title ::selection, .hero-copy::selection, .closing h2::selection {
+      -webkit-text-fill-color: var(--ink);
+    }
+  }
+}

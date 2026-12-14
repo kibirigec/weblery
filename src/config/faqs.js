@@ -29,3 +29,30 @@ export const SERVICE_FAQS = {
     { id: "away-message", question: "How is this different from an away message?", answer: "An away message tells someone you’re closed. A WhatsApp assistant can ask a follow-up question based on their reply. By morning, your team could have the service, preferred date and customer’s name ready for a call back." },
   ],
 };
+
+export const GENERAL_FAQS = [
+  {
+    title: "Getting started",
+    items: [
+      { id: "first-conversation", question: "Can we talk before I decide what to build?", answer: "Yes. Send a WhatsApp message or use the three-step brief and choose “I’m still deciding” when we ask about your goal. Tell us where customers get stuck and we’ll suggest a starting point." },
+      { id: "new-business", question: "Can I start without a website or a domain name?", answer: "Yes. We can plan the pages around your business first and choose a domain before launch. If you already own a domain, tell us where it’s registered so we can plan how to connect it." },
+      { id: "time-to-launch", question: "How long will my project take?", answer: "We give you a delivery schedule with the proposal. The number of pages, the content you have ready and any booking or payment connections all affect timing. If you have an opening date or a campaign coming up, mention it in your first message." },
+    ],
+  },
+  {
+    title: "Working together",
+    items: [
+      { id: "remote-projects", question: "Can we work together remotely?", answer: "Yes. Our studio is based in Kampala, Uganda. We can agree on meeting times, share a working preview and collect feedback online so your team can review the project from wherever you work." },
+      { id: "project-materials", question: "Do I need finished copy and photos before we start?", answer: "An outline of your services, a few customer questions and any existing brand materials are enough for the first conversation. We’ll identify the missing pieces together and agree on who will provide each one." },
+      { id: "review-process", question: "How do I give feedback on a preview?", answer: "Try the steps your customers would take. For example, find a service on your phone and ask about a booking. Send us the page link or the step where you got stuck, what you expected and a screenshot if it helps." },
+    ],
+  },
+  {
+    title: "Launch and support",
+    items: [
+      { id: "recurring-costs", question: "What costs should I plan for after launch?", answer: "Depending on your setup, you may have recurring fees for a domain, hosting, WhatsApp messaging or a booking tool. Ask us to separate those costs from the build fee in your proposal so you can compare options." },
+      { id: "team-handover", question: "Will my team know how to use the finished setup?", answer: "We walk your team through the parts they’ll manage. That could mean updating a service page, reviewing a booking request or taking over a WhatsApp conversation." },
+      { id: "future-changes", question: "Can I add features later?", answer: "Yes. You can launch with the pages or replies you need first. When you’re ready to add a service, a booking calendar or another automation, we’ll review what needs to change and agree on the scope and cost with you." },
+    ],
+  },
+];

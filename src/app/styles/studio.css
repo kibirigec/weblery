@@ -73,13 +73,22 @@ h3 { font-size: clamp(26px,2.6vw,42px); }
 .text-link { width: fit-content; font-size: 18px; gap: 9px; padding-bottom: 3px; border-bottom: 1px solid; }
 .text-link svg, .button svg { transition: transform .25s; }
 .text-link:hover svg, .button:hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
-.faq details { border-top: 1px solid var(--line); }
+.faq-group + .faq-group { margin-top: clamp(56px, 7vw, 110px); }
+.faq-group > h2 { align-self: start; }
+.faq details { border-top: 1px solid var(--line); overflow: clip; }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 26px; font-size: clamp(19px,1.62vw,28px); line-height: 1.3; letter-spacing: -.04em; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary svg { flex-shrink: 0; transition: transform .25s; }
-.faq [open] svg { transform: rotate(45deg); }
+.faq summary:focus-visible { outline-offset: -3px; }
+.faq summary svg { flex-shrink: 0; transition: transform .3s, color .25s; }
+.faq [open]:not([data-closing]) summary svg { transform: rotate(45deg); color: var(--accent); }
 .faq details p { color: var(--muted); max-width: 58ch; padding: 0 22px 28px 0; }
+.faq details[open]:not([data-closing]) p { animation: faq-answer .35s ease-out; }
+.faq details[data-closing] p { opacity: 0; transition: opacity .2s; }
+@keyframes faq-answer {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .closing { text-align: center; padding: clamp(54px,7vw,110px) 16px; background: var(--mist); border-radius: 32px; }
 .closing .actions { margin-top: 38px; }
 .closing .light { background: white; }

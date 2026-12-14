@@ -9,7 +9,7 @@ import { useQuiet } from "./Motion";
 import Brand from "./Brand";
 
 const links = [
-  ["/services", "Services"], ["/our-work", "Our work"], ["/about", "About"], ["/#faq", "FAQs"],
+  ["/services", "Services"], ["/our-work", "Our work"], ["/about", "About"], ["/faq", "FAQs"],
 ];
 
 export default function Navigation() {

@@ -3,6 +3,8 @@ import { REGIONS } from "./regions";
 export const SEO_PAGES = {
   "/": { name: "Weblery" },
   "/about": { title: "About Our Website & Automation Studio", name: "About us", type: "AboutPage" },
+  "/faq": { title: "Website Design and WhatsApp Project FAQs", name: "FAQs",
+    description: "Find out how to start a Weblery project, plan your timeline, review a website or WhatsApp assistant, and make changes after launch." },
   "/services": { title: "Website Design & WhatsApp Automation Services", name: "Services", type: "CollectionPage",
     description: "Should you start with a website or WhatsApp automation? Compare the two, see how they work together and find out what to prepare for a quote." },
   "/services/website-design": { name: "Website Design", service: "website" },

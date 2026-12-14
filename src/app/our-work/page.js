@@ -11,7 +11,7 @@ export function generateMetadata() {
 export default function Work() {
   return <>
     <PageSchema path="/our-work" />
-    <PageIntro title="Our work">Explore the websites we’ve designed for stays, shops, restaurants and more.</PageIntro>
+    <PageIntro title={["Our work"]}>Explore the websites we’ve designed for stays, shops, restaurants and more.</PageIntro>
     <WorkGrid />
     <Closing />
   </>;

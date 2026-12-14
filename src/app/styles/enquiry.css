@@ -33,7 +33,7 @@
 @media (max-width: 800px) {
   .brief-page { grid-template-columns: 1fr; gap: 36px; margin-top: 30px; max-width: 560px; }
   .brief-intro { text-align: center; padding-top: 0; }
-  .brief-intro p { margin: 14px auto 22px; }
+  .brief-intro p { margin: 14px auto 22px; text-wrap: balance; }
   .brief-intro .text-link { display: none; }
   .brief { border-radius: 22px; padding: 24px 18px; }
   .brief h2 { margin: 26px 0 18px; }

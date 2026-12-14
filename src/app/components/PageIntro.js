@@ -18,7 +18,7 @@ function wordWidth(word) {
 function breaks(widths, maxWidth) {
   const total = widths.reduce((sum, width) => sum + width + 0.25, 0);
   const rows = Math.max(2, Math.ceil(total / (maxWidth * 0.76)));
-  if (rows > 7) return new Set();
+  if (rows > 7) return [];
   const ends = [];
   let best = Infinity;
   let result = [];
@@ -45,24 +45,17 @@ function breaks(widths, maxWidth) {
     }
   }
   fit(0, 0, 0);
-  return new Set(result);
+  return result;
 }
 
 export function HeroCopy({ children: text, compact = false }) {
   const words = text.split(" ");
-  const widths = words.map(wordWidth);
-  const narrow = breaks(widths, compact ? 15 : 18.5);
-  const wide = compact ? narrow : breaks(widths, 33);
-  const ends = [...new Set([...wide, ...narrow, words.length - 1])].sort((a, b) => a - b);
+  const ends = [...breaks(words.map(wordWidth), compact ? 15 : 33), words.length - 1];
   return <p className="hero-copy">
     {ends.map((end, i) => {
       const line = words.slice(i ? ends[i - 1] + 1 : 0, end + 1).join(" ");
       if (end === words.length - 1) return line;
-      const shared = wide.has(end) && narrow.has(end);
-      const breakpoint = wide.has(end) ? "wide-break" : "narrow-break";
-      return <Fragment key={end}>
-        {line + " "}<br className={shared ? undefined : breakpoint} />
-      </Fragment>;
+      return <Fragment key={end}>{line + " "}<br /></Fragment>;
     })}
   </p>;
 }

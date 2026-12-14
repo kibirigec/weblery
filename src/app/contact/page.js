@@ -29,7 +29,7 @@ export default async function Contact({ searchParams }) {
     <PageSchema path="/contact" />
     <section className="shell section brief-page">
       <header className="brief-intro">
-        <HeroTitle lines={["Let’s", "talk."]} />
+        <HeroTitle lines={["Let’s talk."]} />
         <HeroCopy compact>Share a quick brief in three steps, or start a conversation now.</HeroCopy>
         <a href={chatUrl(market)} className="button ink" target="_blank" rel="noopener noreferrer">
           <WhatsApp /> Chat on WhatsApp

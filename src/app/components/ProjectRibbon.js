@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import { animate, motion, useInView, useMotionValue, useScroll, useTransform, wrap } from "motion/react";
+import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useScroll, useTransform, wrap } from "motion/react";
 import { useQuiet } from "./Motion";
 
 function Sample({ project, index, position, count, active }) {
@@ -28,36 +28,41 @@ export default function ProjectRibbon({ slides }) {
   const quiet = useQuiet();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const spread = useTransform(scrollYProgress, [0, 0.55, 1], [0.95, 1.02, 1.055]);
-  const [current, setCurrent] = useState(Math.floor(slides.length / 2));
-  const position = useMotionValue(current);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const count = slides.length;
+  const [active, setActive] = useState(Math.floor(count / 2));
+  const travel = useMotionValue(active);
+  const offset = useMotionValue(0);
+  const offsetTarget = useRef(0);
+  const position = useTransform(() => travel.get() + offset.get());
+  const [playback, setPlayback] = useState(null);
   const [focused, setFocused] = useState(false);
   const swiped = useRef(false);
-  const active = wrap(0, slides.length, current);
-  const advance = useCallback(direction => setCurrent(value => value + direction), []);
-  const autoplay = !quiet && !paused && !hovered && !focused && visible;
+  const playing = playback ?? !quiet;
+  const autoplay = playing && !focused && visible;
 
-  useEffect(() => {
-    if (quiet) {
-      position.jump(current);
-      return;
-    }
-    const movement = animate(position, current, { duration: 0.85, ease: [0.22, 0.75, 0.18, 1] });
-    return () => movement.stop();
-  }, [current, quiet, position]);
+  useMotionValueEvent(position, "change", value => {
+    const nearest = wrap(0, count, Math.round(value));
+    if (nearest !== active) setActive(nearest);
+  });
 
+  // One linear pass covers exactly one loop of the arc. All cards are in the
+  // same place on its last and first frames, even after a swipe or pause.
   useEffect(() => {
     if (!autoplay) return;
-    const timer = setInterval(() => {
-      if (!document.hidden) advance(1);
-    }, 4100);
-    return () => clearInterval(timer);
-  }, [advance, autoplay]);
+    const loop = animate(travel, travel.get() + count, {
+      duration: count * 5.5, ease: "linear", repeat: Infinity,
+    });
+    return () => loop.stop();
+  }, [autoplay, count, travel]);
 
   function step(direction) {
-    setPaused(true);
-    advance(direction);
+    // Move the cards relative to the live track so manual controls never
+    // restart the loop or stop it on the next project.
+    const phase = travel.get();
+    const target = phase + offsetTarget.current;
+    offsetTarget.current = Math.round(target) + direction - phase;
+    if (quiet) offset.jump(offsetTarget.current);
+    else animate(offset, offsetTarget.current, { duration: 0.62, ease: [0.22, 0.75, 0.18, 1] });
   }
 
   return <section className="ribbon" aria-label="Featured websites" aria-roledescription="carousel"
@@ -73,8 +78,7 @@ export default function ProjectRibbon({ slides }) {
       }
     }}>
     <motion.div ref={ref} className="ribbon-track"
-      onHoverStart={() => setHovered(true)} onHoverEnd={() => setHovered(false)}
-      onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+      onFocus={event => setFocused(event.target.matches(":focus-visible"))} onBlur={() => setFocused(false)}
       onPointerDown={() => { swiped.current = false; }}
       onPan={(_, info) => { if (Math.abs(info.offset.x) > 12) swiped.current = true; }}
       onPanEnd={(_, { offset }) => {
@@ -88,8 +92,8 @@ export default function ProjectRibbon({ slides }) {
     </motion.div>
     <div className="ribbon-controls">
       <button type="button" aria-label="Previous website" onClick={() => step(-1)}><ArrowLeft /></button>
-      {!quiet && <button type="button" aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-        onClick={() => setPaused(value => !value)}>{paused ? <Play /> : <Pause />}</button>}
+      <button type="button" aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+        onClick={() => setPlayback(!playing)}>{playing ? <Pause /> : <Play />}</button>
       <button type="button" aria-label="Next website" onClick={() => step(1)}><ArrowRight /></button>
       <span className="sr-only" aria-live={autoplay ? "off" : "polite"}>{slides[active].client}</span>
       <Link className="text-link" href="/our-work">Explore our work <ArrowUpRight /></Link>

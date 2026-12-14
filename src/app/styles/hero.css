@@ -6,11 +6,6 @@
   text-wrap: nowrap;
 }
 .hero-title > span { display: block; }
-.hero-copy .narrow-break { display: none; }
-@media (max-width: 680px) {
-  .hero-copy .wide-break { display: none; }
-  .hero-copy .narrow-break { display: inline; }
-}
 /* CSS starts with first paint so slow hydration never replays a visible headline. */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .hero-title > span { animation: hero-line-in .56s cubic-bezier(.2,.76,.22,1) backwards; }
@@ -52,7 +47,7 @@
 .hero .actions { margin-top: 32px; }
 .ribbon { position: relative; overflow: clip; padding: 2vw 0 10px; margin: -2vw 0 calc(var(--space) - 10px); }
 .ribbon-track { touch-action: pan-y pinch-zoom; user-select: none; }
-.ribbon-inner { margin: auto; position: relative; width: clamp(25vw, 29vw, 500px); aspect-ratio: 1.85; }
+.ribbon-inner { margin: auto; position: relative; width: clamp(26vw, 29vw, 500px); aspect-ratio: 1.85; }
 .ribbon-slot { position: absolute; inset: 0; }
 .sample {
   position: absolute; inset: 0; display: block; overflow: hidden; -webkit-user-drag: none;
@@ -83,10 +78,14 @@
   .hero h1 { font-size: 9.3vw; }
   .ribbon-inner { width: 39vw; }
 }
+@media (max-width: 680px) {
+  .hero-copy br { display: none; }
+  .hero > p { max-width: calc(100% - 2 * var(--gutter)); }
+}
 @media (max-width: 580px) {
   .hero { padding: clamp(55px, 16vw, 84px) 0 60px; }
   .hero h1 { font-size: 10.25vw; line-height: 1.12; letter-spacing: -.062em; }
-  .hero > p { font-size: clamp(14px, 4.35vw, 17px); }
+  .hero > p { font-size: clamp(15px, 4.35vw, 17px); }
   .hero .actions { margin-top: 26px; }
   .ribbon { padding-top: 22px; margin-top: -22px; }
   .ribbon-inner { width: 62vw; }

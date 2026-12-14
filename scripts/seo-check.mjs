@@ -11,7 +11,7 @@ const markets = [
   { host: 'us.weblery.com', language: 'en-US' },
   { host: 'ae.weblery.com', language: 'en-AE' },
 ];
-const paths = ['/', '/about', '/services', '/services/website-design', '/services/whatsapp-automation', '/our-work', '/contact', '/privacy', '/terms', '/our-work/fort-haven', '/our-work/flex-impressions', '/our-work/hg-garage', '/our-work/nirvan-restaurant', '/our-work/blushe', '/our-work/mjkprints'];
+const paths = ['/', '/about', '/faq', '/services', '/services/website-design', '/services/whatsapp-automation', '/our-work', '/contact', '/privacy', '/terms', '/our-work/fort-haven', '/our-work/flex-impressions', '/our-work/hg-garage', '/our-work/nirvan-restaurant', '/our-work/blushe', '/our-work/mjkprints'];
 const htmlTag = (html, name, value) => [...html.matchAll(/<meta\s+[^>]*>/g)].map(match => match[0]).find(tag => tag.includes(`${name}="${value}"`));
 const schemaObjects = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
   const schema = JSON.parse(match[1]);
@@ -131,7 +131,8 @@ test('FAQs and correct region content are available in the initial HTML', async 
     assert.match(html, /SEO, AEO and GEO/);
     assert.match(html, /WhatsApp automation/);
     const questions = new Set();
-    for (const path of ['/', '/services', '/services/website-design', '/services/whatsapp-automation']) {
+    assert.match(html, /<footer\b[^>]*>[\s\S]*?href="\/faq">FAQs<\/a>/);
+    for (const path of ['/', '/faq', '/services', '/services/website-design', '/services/whatsapp-automation']) {
       const doc = path === '/' ? html : (await read(path, market)).html;
       const faq = schemaObjects(doc).find(item => item['@type'] === 'FAQPage');
       const url = canonicalUrl(market.host, path);

@@ -6,6 +6,7 @@
 @import "./styles/interior.css";
 @import "./styles/enquiry.css";
 @import "./styles/stories.css";
+@import "./styles/gradients.css";
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
