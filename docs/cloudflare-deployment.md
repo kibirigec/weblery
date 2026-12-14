@@ -23,9 +23,11 @@ The dashboard Worker name must match `name` in `wrangler.jsonc` and the `WORKER_
 
 ## Domains and runtime settings
 
-The deployed configuration routes `weblery.com/*` and `www.weblery.com/*` to the Worker in front of the existing proxied Pages DNS records. `us.weblery.com` and `ae.weblery.com` are Worker custom domains. These routes are declared in `wrangler.jsonc` so future deploys preserve them. The requested hostname determines the region. The workers.dev preview defaults to Uganda; canonical URLs intentionally point to the production domains.
+The deployed configuration routes `weblery.com/*` and `www.weblery.com/*` to the Worker in front of the existing proxied Pages DNS records. `us.weblery.com` and `ae.weblery.com` are Worker custom domains. These routes are declared in `wrangler.jsonc` so future deploys preserve them. The requested hostname determines the region. The preview script uses `--infer-origin-from-routes=false` so Wrangler preserves each request host instead of substituting the first Worker route. On localhost, append `?market=us` or `?market=ae` to preview a page. The workers.dev preview defaults to Uganda; canonical URLs intentionally point to the production domains.
 
-Configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as Worker runtime secrets if the Telegram endpoint is used. Local `.env.local` and `.dev.vars` values are not committed. The current normal contact submission is still a simulation; adding secrets alone does not connect that button.
+The three-step project brief uses `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as Worker runtime secrets. With both configured, the form confirms delivery after Telegram accepts the message. Without them, step three opens an editable WhatsApp or email draft. The visitor sends the draft in their chosen app. If direct submission fails, the draft includes the details they entered. Keep credentials in the runtime or local ignored environment files.
+
+The preview uses GT America Standard Regular and Bold when both WOFF2 files exist in `public/fonts/` with names matching `GT-America-Standard-{Regular,Bold}.woff2`. These local files are excluded from Git. For production, supply web-licensed copies during the build to use this typeface. Without them the site uses the system sans-serif stack.
 
 The `IMAGES` binding enables OpenNext's Cloudflare image optimization. Image transformations are subject to the account's Cloudflare Images availability and usage pricing. The self-reference service binding is used by OpenNext for same-application requests. No R2 cache bucket is required for this app's request-rendered pages.
 
@@ -63,7 +65,7 @@ The submitted log reported “No build command specified,” then tried to publi
 - [Cloudflare: Workers build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 - [OpenNext: image optimization](https://opennext.js.org/cloudflare/howtos/image)
 
-## Verified for this integration
+## Original integration checks on December 13, 2026
 
 - OpenNext/Next production build passed.
 - Wrangler upload dry-run passed with 187 deployable assets and a 1.33 MiB gzip Worker bundle. The oversized source video is ignored.

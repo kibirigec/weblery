@@ -11,7 +11,7 @@ const markets = [
   { host: 'us.weblery.com', language: 'en-US' },
   { host: 'ae.weblery.com', language: 'en-AE' },
 ];
-const paths = ['/', '/about', '/services', '/services/website-design', '/services/social-media-marketing', '/services/ai-integration', '/services/3d-modelling', '/our-work', '/contact', '/privacy', '/terms', '/our-work/fort-haven', '/our-work/flex-impressions', '/our-work/hg-garage', '/our-work/nirvan-restaurant', '/our-work/blushe', '/our-work/mjkprints'];
+const paths = ['/', '/about', '/services', '/services/website-design', '/services/whatsapp-automation', '/our-work', '/contact', '/privacy', '/terms', '/our-work/fort-haven', '/our-work/flex-impressions', '/our-work/hg-garage', '/our-work/nirvan-restaurant', '/our-work/blushe', '/our-work/mjkprints'];
 const htmlTag = (html, name, value) => [...html.matchAll(/<meta\s+[^>]*>/g)].map(match => match[0]).find(tag => tag.includes(`${name}="${value}"`));
 const schemaObjects = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 async function read(path, market = markets[0], headers = {}) {
@@ -33,8 +33,7 @@ for (const market of markets) {
   test(`${market.host}: indexable pages have distinct metadata, canonical URLs and valid JSON-LD`, async () => {
     const titles = new Set();
     const descriptions = new Set();
-    const localPaths = market.host === 'us.weblery.com' ? paths : [...paths, '/pricing'];
-    for (const path of localPaths) {
+    for (const path of paths) {
       const { response, html } = await read(path, market);
       assert.equal(response.status, 200, path);
       assert.ok(html.includes(`<html lang="${market.language}"`), path);
@@ -55,8 +54,8 @@ for (const market of markets) {
     const { html: sitemap, response } = await read('/sitemap.xml', market);
     assert.equal(response.status, 200);
     const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-    assert.equal(locations.length, market.host === 'us.weblery.com' ? 17 : 18);
-    assert.ok(locations.every(url => url.startsWith(`https://${market.host}`)));
+    assert.equal(locations.length, paths.length);
+    assert.deepEqual(new Set(locations), new Set(paths.map(path => `https://${market.host}${path === '/' ? '' : path}`)));
     assert.ok(!/onboarding|visual-lab|harding-and-co|hope-foundation/.test(sitemap));
     const { html: robots } = await read('/robots.txt', market);
     assert.ok(robots.includes(`Sitemap: https://${market.host}/sitemap.xml`));
@@ -69,14 +68,16 @@ test('FAQs and correct region content are available in the initial HTML', async 
   for (const market of markets) {
     const { html } = await read('/', market, { 'user-agent': 'OAI-SearchBot' });
     assert.match(html, /<details/);
-    assert.equal((html.match(/aria-label="Choose your region"/g) || []).length, 1);
-    assert.match(html, /Weblery is based in Kampala, Uganda/);
-    assert.match(html, /Weblery is a (?:<!-- -->)?remote-first|Weblery is a (?:<!-- -->)?branding/);
+    assert.doesNotMatch(html, /Choose your region|social media marketing|3D modelling/i);
+    assert.ok(html.includes('https://wa.me/' + (market.language === 'en-US' ? '16502507193' : '256746642075')));
+    assert.ok(html.includes(({ 'en-UG': 'room for two', 'en-US': 'oil change', 'en-AE': 'reserve a table' })[market.language]));
+    assert.match(html, /SEO, AEO and GEO/);
+    assert.match(html, /WhatsApp automation/);
     const faq = schemaObjects(html).find(item => item['@type'] === 'FAQPage');
     assert.equal(faq.mainEntity.length, 5);
     for (const item of faq.mainEntity) assert.ok(html.includes(item.acceptedAnswer.text.replace(/'/g, '&#x27;')) || html.includes(item.acceptedAnswer.text));
   }
-  for (const slug of ['website-design', 'social-media-marketing', 'ai-integration', '3d-modelling']) {
+  for (const slug of ['website-design', 'whatsapp-automation']) {
     const { html } = await read(`/services/${slug}`);
     const schemas = schemaObjects(html);
     assert.equal(schemas.find(item => item['@type'] === 'FAQPage').mainEntity.length, 3);
@@ -93,7 +94,7 @@ test('unknown and unpublished projects return HTTP 404', async () => {
 });
 
 test('internal tools are noindex, but remain crawlable so robots can see the directive', async () => {
-  for (const path of ['/visual-lab', '/onboarding', '/onboarding/confirmation']) {
+  for (const path of ['/visual-lab']) {
     const { response, html } = await read(path);
     assert.equal(response.status, 200, path);
     assert.ok(htmlTag(html, 'name', 'robots')?.includes('noindex'), path);
@@ -110,9 +111,17 @@ test('legacy URLs redirect, geo headers do not force a different region, and pre
   const { response: www } = await read('/about?utm_source=test', { host: 'www.weblery.com' });
   assert.equal(www.status, 308);
   assert.equal(www.headers.get('location'), 'https://weblery.com/about?utm_source=test');
-  const { response: usPricing } = await read('/pricing', markets[1]);
-  assert.equal(usPricing.status, 307);
-  assert.equal(usPricing.headers.get('location'), 'https://us.weblery.com/contact');
+  for (const [path, destination] of [
+    ['/pricing', '/contact'], ['/onboarding', '/contact'], ['/onboarding/confirmation', '/contact'],
+    ['/services/3d-modelling', '/services'], ['/services/social-media-marketing', '/services'],
+    ['/services/ai-integration', '/services/whatsapp-automation'],
+  ]) {
+    for (const market of markets) {
+      const { response } = await read(path, market);
+      assert.equal(response.status, 308, path);
+      assert.equal(new URL(response.headers.get('location'), base).pathname, destination);
+    }
+  }
   const { html } = await read('/contact?interest=website&utm_source=test');
   assert.ok(html.includes('<link rel="canonical" href="https://weblery.com/contact"'));
   const { html: spoof } = await read('/about', markets[0], { 'x-weblery-market': 'ae' });
@@ -123,7 +132,7 @@ test('legacy URLs redirect, geo headers do not force a different region, and pre
 test('rendered internal links resolve and local image sources exist', async () => {
   const links = new Set();
   const images = new Set();
-  for (const path of [...paths, '/pricing']) {
+  for (const path of paths) {
     const { html } = await read(path);
     for (const [, href] of html.matchAll(/<a\b[^>]*href="(\/[^"#]*)"/g)) links.add(href.replaceAll('&amp;', '&').split('#')[0]);
     for (const [, src] of html.matchAll(/<img\b[^>]*src="(\/[^"]+)"/g)) {

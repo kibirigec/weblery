@@ -1,10 +1,9 @@
 import Link from "next/link";
+import PageIntro from "./components/PageIntro";
 
 export default function NotFound() {
-  return <main className="global-padding py-40 min-h-[65vh]">
-    <h1 className="text-display-m md:text-display-s mb-8">Page not found</h1>
-    <p className="text-body mb-8">The page may have moved, or this project is not published yet.</p>
-    <Link href="/" className="underline mr-8">Weblery home</Link>
-    <Link href="/our-work" className="underline">Explore our work</Link>
-  </main>;
+  return <div className="section">
+    <PageIntro label="404" title="Page not found.">This page may have moved, or the project hasn’t been published yet.</PageIntro>
+    <div className="actions"><Link href="/" className="button ink">Back home</Link><Link href="/our-work" className="button light">Our work</Link></div>
+  </div>;
 }

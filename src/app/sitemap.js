@@ -7,7 +7,7 @@ export default async function sitemap() {
   const marketKey = await getMarket();
   const market = MARKETS[marketKey];
   const paths = [
-    ...Object.entries(SEO_PAGES).filter(([path, page]) => !page.noindex && !(marketKey === "us" && path === "/pricing")).map(([path]) => path),
+    ...Object.entries(SEO_PAGES).filter(([, page]) => !page.noindex).map(([path]) => path),
     ...PROJECTS.filter(project => !project.comingSoon).map(project => `/our-work/${project.slug}`),
   ];
   return paths.map(path => ({

@@ -1,6 +1,6 @@
 import "./globals.css";
 import Footer from "./components/Footer";
-import { TransitionProvider } from "./context/TransitionContext";
+import Navigation from "./components/Navigation";
 import { MarketProvider } from "../lib/market";
 import { getMarket, pageMetadata } from "../lib/seo";
 import { MARKETS } from "../config/markets";
@@ -27,8 +27,8 @@ export default async function RootLayout({ children }) {
         "@type": "Organization", "@id": organizationId,
         name: "Weblery", url: "https://weblery.com", email: "hello@weblery.com",
         logo: "https://weblery.com/FINAL_LOGO_BLACK_BG.png",
-        description: "Kampala-based branding and UX design agency offering website design, social media marketing, AI integration and 3D modelling.",
-        telephone: "+256746642075",
+        description: "Weblery designs websites with SEO, AEO and GEO and builds WhatsApp automations for enquiries, bookings and follow-ups.",
+        telephone: market.telephone,
         sameAs: ["https://instagram.com/weblery", "https://tiktok.com/@weblery"],
         areaServed: Object.values(MARKETS).map(item => ({ "@type": "Country", name: item.label })),
       },
@@ -37,11 +37,13 @@ export default async function RootLayout({ children }) {
   };
   return (
     <html lang={market.language}>
-      <body className="antialiased">
+      <body className={process.env.HAS_GT_AMERICA === "true" ? "gt-america" : undefined}>
         <JsonLd data={structuredData} />
-        <noscript><style>{`[style*="opacity:0"] { opacity: 1 !important; transform: none !important; } [style*="background-size:100% 0%"] { background-size: 100% 100% !important; }`}</style></noscript>
         <MarketProvider market={marketKey}>
-          <TransitionProvider>{children}<Footer /></TransitionProvider>
+          <a className="skip-link" href="#main">Skip to content</a>
+          <Navigation />
+          <main id="main">{children}</main>
+          <Footer />
         </MarketProvider>
       </body>
     </html>

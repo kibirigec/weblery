@@ -1,35 +1,23 @@
+import { getMarket } from "@/lib/seo";
+import { REGIONS } from "@/config/regions";
+import { HOME_FAQS } from "@/config/faqs";
+import Headline from "./components/Headline";
+import { WorkRibbon } from "./components/Work";
+import ServicesOverview from "./components/ServicesOverview";
+import FaqSection from "./components/FaqSection";
+import Actions from "./components/Actions";
+import Closing from "./components/Closing";
 
-import Navigation from './components/Navigation';
-import ClayHero from './components/ClayHero';
-import ClayShowreel from './components/ClayShowreel';
-import ClayServices from './components/ClayServices';
-import ClayWork from './components/ClayWork';
-import ClayFAQ from './components/ClayFAQ'; 
-
-export default function Home() {
-  return (
-    <div id="home-page">
-      <main className="bg-[#FBFBFB] min-h-screen">
-        <Navigation id="home-nav" />
-        
-        {/* Hero Section */}
-        <ClayHero />
-
-        {/* Showreel Section */}
-        <ClayShowreel />
-
-        {/* Services Section - Anchor ID for navigation */}
-        <div id="services-section-wrapper">
-          <ClayServices />
-        </div>
-
-        {/* Work Section */}
-        <ClayWork />
-
-        {/* FAQ Section */}
-        <ClayFAQ />
-
-      </main>
-    </div>
-  );
+export default async function Home() {
+  const region = REGIONS[await getMarket()];
+  return <>
+    <Headline>
+      <p>{region.intro}</p>
+      <Actions />
+    </Headline>
+    <WorkRibbon />
+    <ServicesOverview />
+    <FaqSection items={HOME_FAQS} />
+    <Closing />
+  </>;
 }

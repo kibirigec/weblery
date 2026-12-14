@@ -1,31 +1,10 @@
-/* ==========================================================================
-   MODIQUBE GLOBAL DESIGN SYSTEM
-   ==========================================================================
-   This file serves as the entry point for all styles.
-   
-   Structure (following Apple/Shopify/Vercel patterns):
-   - 00-tokens.css    → Design tokens only (colors, type, spacing)
-   - 01-theme.css     → @theme block exposing tokens to Tailwind
-   - 02-base.css      → Reset + element defaults (html, body, h1…)
-   - 03-utilities.css → Custom utilities (text-display etc)
-   - 04-components.css→ Reusable components (buttons, cards, inputs)
-   - 05-layout.css    → Container rules, grid helpers if needed
-   - 06-legacy.css    → Page-specific or migration code
-*/
-
 @import "tailwindcss";
-
-@import "./styles/00-tokens.css";
 @import "./styles/tokens.css";
-/* Visual Lab Tokens */
 @import "./styles/mesh.css";
-/* Visual Lab Mesh */
-@import "./styles/01-theme.css";
-@import "./styles/02-base.css";
-@import "./styles/03-utilities.css";
-@import "./styles/04-components.css";
-@import "./styles/05-layout.css";
-@import "./styles/06-legacy.css";
+@import "./styles/studio.css";
+@import "./styles/hero.css";
+@import "./styles/interior.css";
+@import "./styles/enquiry.css";
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -34,9 +13,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-summary:focus-visible, a:focus-visible, button:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 4px;
 }

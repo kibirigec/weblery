@@ -3,7 +3,11 @@ import { PROJECTS } from "../../../config/projects";
 import { getMarket, pageMetadata, breadcrumbs } from "../../../lib/seo";
 import { MARKETS } from "../../../config/markets";
 import JsonLd from "../../components/JsonLd";
-import ClientPage from "./ClientPage";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Gallery from "./Gallery";
+import Closing from "../../components/Closing";
+import PageIntro from "../../components/PageIntro";
 
 const publishedProjects = PROJECTS.filter(project => !project.comingSoon);
 export function generateStaticParams() { return publishedProjects.map(({ slug }) => ({ slug })); }
@@ -20,10 +24,27 @@ export default async function Page({ params }) {
   const project = publishedProjects.find(item => item.slug === slug);
   if (!project) notFound();
   const market = MARKETS[await getMarket()];
+  const next = publishedProjects[(publishedProjects.indexOf(project) + 1) % publishedProjects.length];
   const url = `${market.origin}/our-work/${slug}`;
   return <>
     <JsonLd data={breadcrumbs(market.origin, [["Home", "/"], ["Our work", "/our-work"], [project.client, `/our-work/${slug}`]])} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "CreativeWork", "@id": `${url}#project`, url, name: `${project.client} — ${project.type}`, description: project.fullDescription, image: new URL(project.image, market.origin).href, creator: { "@id": "https://weblery.com/#organization" }, keywords: project.deliverables.join(", ") }} />
-    <ClientPage slug={slug} />
+    <PageIntro title={project.client} label={<Link href="/our-work">Our work</Link>}>{project.serviceDescription}</PageIntro>
+    <article className="shell section">
+      <Gallery gallery={project.gallery} client={project.client} />
+      <section className="case-info split">
+        <div>
+          <h2>{project.type}</h2>
+          <ul>{project.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
+        </div>
+        <div>
+          <p>{project.fullDescription}</p>
+          {project.link && !project.underMaintenance &&
+            <a className="text-link" href={project.link} target="_blank" rel="noopener noreferrer">Visit website <ArrowUpRight /></a>}
+        </div>
+      </section>
+      <Link className="text-link next-project" href={`/our-work/${next.slug}`}>Next project · {next.client} <ArrowUpRight /></Link>
+    </article>
+    <Closing interest="website" />
   </>;
 }

@@ -16,7 +16,6 @@ export function resolveMarket(hostname = "", previewMarket = "") {
 export function marketAlternates(path) {
   return Object.fromEntries([
     ...Object.values(MARKETS)
-      .filter(market => path !== "/pricing" || market.language !== "en-US")
       .map(market => [market.language, `${market.origin}${path === "/" ? "" : path}`]),
     ["x-default", `https://weblery.com${path === "/" ? "" : path}`],
   ]);

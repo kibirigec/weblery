@@ -1,6 +1,8 @@
 # Weblery SEO and AEO audit
 
-Researched and implemented December 13, 2026, against `main` at `4c43f219` (the May–June website). The existing design and service positioning are retained.
+Researched and implemented December 13, 2026, against `main` at `4c43f219` (the May–June website). This audit records the deployment before the redesign.
+
+The December 14 redesign replaces the four-service catalogue with website design and WhatsApp automation. Regional content follows the host without a visible switcher. Pricing and onboarding redirect to the project brief. The updated sitemap contains 15 public URLs per host, including the six published projects. For the current contact delivery options, see [Cloudflare deployment](./cloudflare-deployment.md).
 
 ## Findings and changes
 

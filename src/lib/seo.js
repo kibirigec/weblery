@@ -12,9 +12,9 @@ export async function pageMetadata({ title, description, path, image = "/social-
   const market = MARKETS[await getMarket()];
   const url = `${market.origin}${path === "/" ? "" : path}`;
   const homeTitles = {
-    "en-UG": "Website Design & Branding Agency in Uganda",
-    "en-US": "Remote Website Design & Branding for US Businesses",
-    "en-AE": "Website Design & Branding for UAE Businesses",
+    "en-UG": "Website Design & WhatsApp Automation in Uganda",
+    "en-US": "Website Design & WhatsApp Automation for US Businesses",
+    "en-AE": "Website Design & WhatsApp Automation in the UAE",
   };
   const fullTitle = `${path === "/" ? homeTitles[market.language] : title} | Weblery`;
   return {

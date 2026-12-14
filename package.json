@@ -9,7 +9,7 @@
     "lint": "eslint src",
     "test:seo": "node --test scripts/seo-check.mjs",
     "build:cloudflare": "opennextjs-cloudflare build",
-    "preview:cloudflare": "opennextjs-cloudflare preview",
+    "preview:cloudflare": "opennextjs-cloudflare preview --infer-origin-from-routes=false",
     "deploy:cloudflare": "opennextjs-cloudflare deploy",
     "check:cloudflare": "wrangler deploy --dry-run"
   },

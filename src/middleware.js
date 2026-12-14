@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { MARKETS, resolveMarket } from "./config/markets";
+import { resolveMarket } from "./config/markets";
 
 export function middleware(request) {
   const url = request.nextUrl;
@@ -10,11 +10,6 @@ export function middleware(request) {
   }
 
   const market = resolveMarket(hostname, url.searchParams.get("market"));
-  if (market === "us" && ["/pricing", "/onboarding"].includes(url.pathname)) {
-    const destination = new URL("/contact", hostname === "us.weblery.com" ? MARKETS.us.origin : url.origin);
-    if (["localhost", "127.0.0.1"].includes(hostname)) destination.searchParams.set("market", "us");
-    return NextResponse.redirect(destination);
-  }
 
   // Serve the requested region consistently to visitors and crawlers. No IP lookups.
   const requestHeaders = new Headers(request.headers);
