@@ -2,14 +2,16 @@ import { getMarket } from "@/lib/seo";
 import { REGIONS } from "@/config/regions";
 import { HOME_FAQS } from "@/config/faqs";
 import Headline from "./components/Headline";
-import { WorkRibbon } from "./components/Work";
-import ServicesOverview from "./components/ServicesOverview";
+import { SelectedWork, WorkRibbon } from "./components/Work";
+import SearchExample from "./components/SearchExample";
+import ServicesOverview, { example } from "./components/ServicesOverview";
 import FaqSection from "./components/FaqSection";
 import Actions from "./components/Actions";
 import Closing from "./components/Closing";
 
 export default async function Home() {
-  const region = REGIONS[await getMarket()];
+  const market = await getMarket();
+  const region = REGIONS[market];
   return <>
     <Headline>
       <p>{region.intro}</p>
@@ -17,6 +19,8 @@ export default async function Home() {
     </Headline>
     <WorkRibbon />
     <ServicesOverview />
+    <SelectedWork />
+    <SearchExample market={market} photo={example(market).image} />
     <FaqSection items={HOME_FAQS} />
     <Closing />
   </>;

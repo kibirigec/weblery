@@ -8,7 +8,7 @@
 .hero h1 > span { display: block; }
 .hero-symbol {
   display: inline-flex; justify-content: center; align-items: center; position: relative;
-  vertical-align: -.023em; transition: transform .38s cubic-bezier(.22,.75,.25,1);
+  vertical-align: -.023em; transition: scale .28s ease;
   transform: perspective(5em) translate(calc(var(--x,0) * var(--travel)),calc(var(--y,0) * var(--travel)))
     rotateY(calc(var(--x,0) * 24deg)) rotateX(calc(var(--y,0) * -20deg))
     rotate(calc(var(--tilt) + var(--x,0) * 11deg));
@@ -28,15 +28,15 @@
 }
 .chat-symbol svg { width: 72%; height: 72%; filter: drop-shadow(0 .012em .01em #0a933a70); }
 @media (hover: hover) {
-  .hero-symbol:hover { transform: perspective(5em) translateY(-.07em) rotate(calc(var(--tilt) * -1)) scale(1.13); }
+  .hero-symbol:hover { scale: 1.13; }
 }
 .hero > p {
   max-width: min(32em, 90%); margin: clamp(26px,2.4vw,42px) auto 0;
   font-size: clamp(18px,1.45vw,25px); letter-spacing: -.026em; color: var(--muted); text-wrap: balance;
 }
 .hero .actions { margin-top: 32px; }
-.ribbon { overflow: clip; padding: 2vw 0 10px; margin: -2vw 0 calc(var(--space) - 10px); }
-.ribbon-inner { display: flex; justify-content: center; gap: min(1.5vw,25px); }
+.ribbon { position: relative; overflow: clip; padding: 2vw 0 10px; margin: -2vw 0 calc(var(--space) - 10px); }
+.ribbon-inner { position: relative; display: flex; justify-content: center; gap: min(1.5vw,25px); }
 .sample {
   position: relative; flex: 0 0 min(29vw,500px); aspect-ratio: 1.85;
   border-radius: clamp(12px,1.35vw,26px); overflow: hidden;
@@ -70,6 +70,6 @@
   .ribbon .text-link { font-size: 16px; margin-top: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-symbol, .hero-symbol:hover { transform: rotate(var(--tilt)); }
+  .hero-symbol, .hero-symbol:hover { transform: rotate(var(--tilt)); scale: 1; }
   .sample, .sample:hover { transform: translateY(var(--shift,0)) rotate(var(--angle,0deg)); }
 }

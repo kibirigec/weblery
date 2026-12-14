@@ -5,6 +5,7 @@
 @import "./styles/hero.css";
 @import "./styles/interior.css";
 @import "./styles/enquiry.css";
+@import "./styles/stories.css";
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

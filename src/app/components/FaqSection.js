@@ -1,4 +1,5 @@
-import { Plus } from "lucide-react";
+import Question from "./Question";
+import { Reveal } from "./Motion";
 import JsonLd from "./JsonLd";
 
 export default function FaqSection({ items }) {
@@ -9,15 +10,10 @@ export default function FaqSection({ items }) {
   return (
     <section id="faq" className="section shell split faq">
       <JsonLd data={schema} />
-      <h2>Questions <br />we get asked.</h2>
-      <div>
-        {items.map(({ question, answer }) => (
-          <details key={question}>
-            <summary>{question}<Plus aria-hidden="true" /></summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </div>
+      <Reveal as="h2">Questions <br />we get asked.</Reveal>
+      <Reveal delay={0.08}>
+        {items.map(item => <Question key={item.question} {...item} />)}
+      </Reveal>
     </section>
   );
 }

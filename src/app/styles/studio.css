@@ -24,7 +24,7 @@ body.gt-america { --studio-font: "GT America Standard", "Helvetica Neue"; }
   --space: clamp(76px, 10vw, 160px);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+html { position: relative; scroll-behavior: smooth; scroll-padding-top: 32px; }
 body {
   background: white;
   color: var(--ink);

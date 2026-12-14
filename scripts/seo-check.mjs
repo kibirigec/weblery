@@ -147,3 +147,17 @@ test('rendered internal links resolve and local image sources exist', async () =
   }
   for (const image of images) assert.ok(existsSync(resolve('public', `.${image}`)), `missing local image: ${image}`);
 });
+
+test('the animated service examples and published case studies have readable server content', async () => {
+  for (const [i, market] of markets.entries()) {
+    const { html } = await read('/', market);
+    const content = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    assert.match(content, /WhatsApp example/);
+    assert.ok(content.includes(['Weekend stays in Kampala', 'Oil change near me', 'Terrace restaurant Dubai'][i]));
+    assert.match(content, /Selected work/);
+    assert.doesNotMatch(content, /style="[^"]*opacity:0[;"]/);
+  }
+  const { html } = await read('/our-work');
+  const slugs = new Set([...html.matchAll(/<a\b[^>]*href="(\/our-work\/[^"]+)"/g)].map(match => match[1]));
+  assert.deepEqual(slugs, new Set(paths.filter(path => path.startsWith('/our-work/'))));
+});

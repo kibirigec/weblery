@@ -3,7 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { SERVICE_FAQS } from "@/config/faqs";
 import { getMarket } from "@/lib/seo";
 import { REGIONS } from "@/config/regions";
-import { Conversation } from "./ServicesOverview";
+import { WebsiteExample, example } from "./ServicesOverview";
+import { AfterHours, Handoff } from "./AfterHours";
+import { Reveal } from "./Motion";
+import SearchExample from "./SearchExample";
 import { WorkRibbon } from "./Work";
 import Actions from "./Actions";
 import FaqSection from "./FaqSection";
@@ -40,28 +43,47 @@ const content = {
 
 export default async function ServiceDetail({ service }) {
   const info = content[service];
-  const region = REGIONS[await getMarket()];
+  const market = await getMarket();
+  const region = REGIONS[market];
+  const website = service === "website";
+  const photo = example(market).image;
   return <>
-    <header className="page-intro shell">
+    <Reveal as="header" className="page-intro shell">
       <div className="page-label">{info.title}</div>
       <h1>{info.heading}</h1>
       <p>{info.intro}</p>
       <Actions interest={service} />
-    </header>
-    {service === "website" && <WorkRibbon />}
+    </Reveal>
+    {website ? <WorkRibbon /> : <AfterHours photo={photo} />}
     <section className="shell section split steps">
       <div>
-        <h2>{info.subheading}</h2>
-        {service === "website" ? <p>{region.example}</p> : <Conversation />}
+        <div className="step-introduction">
+          <h2>{info.subheading}</h2>
+          {website ? <p className="step-intro">{region.example}</p> : <Handoff market={market} />}
+        </div>
       </div>
       <div>
-        {info.steps.map(([title, description]) => <article key={title}>
+        {info.steps.map(([title, description]) => <Reveal as="article" key={title}>
           <h3>{title}</h3>
           <p>{description}</p>
-        </article>)}
+        </Reveal>)}
         <Link className="text-link" href={info.next[1]}>{info.next[0]} <ArrowUpRight /></Link>
       </div>
     </section>
+    {website && <>
+      <SearchExample market={market} photo={photo} />
+      <section className="shell section services">
+        <article>
+          <WebsiteExample />
+          <Reveal className="service-copy">
+            <h2>Ready for the small screen.</h2>
+            <p>Try looking up your business with one hand on a phone. Can you read the price, find the right service and get in touch without zooming?</p>
+            <p>We check those steps on mobile and desktop, test forms and booking links, and walk you through updating your pages.</p>
+            <Link className="text-link" href="/our-work">Explore our websites <ArrowUpRight /></Link>
+          </Reveal>
+        </article>
+      </section>
+    </>}
     <FaqSection items={SERVICE_FAQS[service]} />
     <Closing interest={service} />
   </>;

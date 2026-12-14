@@ -3,13 +3,14 @@ import { getMarket } from "@/lib/seo";
 import { MARKETS } from "@/config/markets";
 import { chatUrl } from "@/lib/whatsapp";
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "./Motion";
 import Brand from "./Brand";
 
 export default async function Footer() {
   const market = await getMarket();
   const { telephone, phoneLabel } = MARKETS[market];
   return (
-    <footer className="site-footer">
+    <Reveal as="footer" className="site-footer">
       <div className="shell">
         <div className="footer-top">
           <Brand />
@@ -34,6 +35,6 @@ export default async function Footer() {
           <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
         </div>
       </div>
-    </footer>
+    </Reveal>
   );
 }

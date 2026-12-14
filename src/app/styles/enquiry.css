@@ -6,7 +6,7 @@
 .brief-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--muted); }
 .brief-progress > div { display: flex; gap: 6px; }
 .brief-progress span { width: clamp(32px,4vw,56px); height: 5px; background: #c7dcec; border-radius: 4px; }
-.brief-progress [data-active=true] { background: #418dde; }
+.brief-progress i { display: block; height: 100%; background: #418dde; border-radius: inherit; transform-origin: left; }
 .brief h2 { margin: 38px 0 24px; font-size: clamp(32px,3.2vw,54px); line-height: 1.1; outline: 0; }
 .brief p { color: var(--muted); margin: 14px 0 20px; }
 .brief-options { display: grid; gap: 10px; }

@@ -1,6 +1,9 @@
 export const PROJECTS = [
   {
     slug: "fort-haven",
+    group: "Hospitality",
+    question: "What’s it like to stay here?",
+    story: "A room name tells you very little about a weekend away. We started with the grounds, then let guests explore the rooms and amenities before choosing a stay.",
     category: "Accommodation Places",
     client: "Fort Haven",
     type: "Hospitality",
@@ -16,6 +19,9 @@ export const PROJECTS = [
   },
   {
     slug: "flex-impressions",
+    group: "Services",
+    question: "Can you bring my idea to life?",
+    story: "The first thing a couple wants to see is what a venue could look like. Full-screen event photography lets them explore the team’s work before asking for a quote.",
     category: "Events",
     client: "Flex Impressions",
     type: "Events company",
@@ -31,6 +37,9 @@ export const PROJECTS = [
   },
   {
     slug: "hg-garage",
+    group: "Services",
+    question: "Can you work on my car?",
+    story: "Someone looking for a repair on their phone needs a service list and a way to reach the workshop. We put both within easy reach of the homepage.",
     category: "Automotive Sector",
     client: "H&G Garage",
     type: "Automotive service",
@@ -46,6 +55,9 @@ export const PROJECTS = [
   },
   {
     slug: "nirvan-restaurant",
+    group: "Hospitality",
+    question: "What’s on the menu tonight?",
+    story: "People often choose a restaurant on a phone, minutes before heading out. The menu pairs each dish with photography and keeps reservations close by.",
     category: "Restaurants",
     client: "Nirvan Restaurant",
     type: "Dining experience",
@@ -61,6 +73,9 @@ export const PROJECTS = [
   },
   {
     slug: "blushe",
+    group: "Retail",
+    question: "How will this look on me?",
+    story: "The clothes take up most of the screen. Visitors can go from a collection to a closer look at a garment without losing their place in the shop.",
     category: "Fashion Boutiques",
     client: "Blushé",
     type: "Online boutique",
@@ -81,6 +96,9 @@ export const PROJECTS = [
   },
   {
     slug: "mjkprints",
+    group: "Retail",
+    question: "What happens after I pay?",
+    story: "For a digital product, delivery is part of the website. We connected the store to email so a customer can open a planner as soon as payment clears.",
     category: "Digital Retail",
     client: "Mjkprints",
     type: "E-commerce platform",

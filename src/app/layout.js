@@ -1,5 +1,6 @@
 import "./globals.css";
 import Footer from "./components/Footer";
+import { SiteMotion } from "./components/Motion";
 import Navigation from "./components/Navigation";
 import { MarketProvider } from "../lib/market";
 import { getMarket, pageMetadata } from "../lib/seo";
@@ -36,14 +37,16 @@ export default async function RootLayout({ children }) {
     ],
   };
   return (
-    <html lang={market.language}>
+    <html lang={market.language} data-scroll-behavior="smooth">
       <body className={process.env.HAS_GT_AMERICA === "true" ? "gt-america" : undefined}>
         <JsonLd data={structuredData} />
         <MarketProvider market={marketKey}>
-          <a className="skip-link" href="#main">Skip to content</a>
-          <Navigation />
-          <main id="main">{children}</main>
-          <Footer />
+          <SiteMotion>
+            <a className="skip-link" href="#main">Skip to content</a>
+            <Navigation />
+            <main id="main">{children}</main>
+            <Footer />
+          </SiteMotion>
         </MarketProvider>
       </body>
     </html>
