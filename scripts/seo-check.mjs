@@ -175,12 +175,70 @@ test('internal tools are noindex, but remain crawlable so robots can see the dir
   }
 });
 
-test('legacy URLs redirect, geo headers do not force a different region, and preview queries canonicalize', async () => {
+test('US and Gulf visitors get temporary redirects with the full path and campaign query', async () => {
+  const path = '/services/website-design?utm_source=google&utm_term=web%20design&tag=a&tag=b%2Bc%26d';
+  for (const country of ['US', 'AE', 'BH', 'KW', 'OM', 'QA', 'SA']) {
+    const target = country === 'US' ? markets[1] : markets[2];
+    const headers = { 'user-agent': 'Mozilla/5.0', 'cf-ipcountry': country, 'sec-fetch-dest': 'document' };
+    for (const host of ['weblery.com', 'www.weblery.com']) {
+      const { response } = await read(path, { host }, headers);
+      assert.equal(response.status, 307, host + ' ' + country);
+      const location = new URL(response.headers.get('location'));
+      const expected = new URL(path, 'https://' + target.host);
+      assert.equal(location.origin, expected.origin);
+      assert.equal(location.pathname, expected.pathname);
+      // Next.js may encode spaces as + instead of %20. Compare every decoded pair in order.
+      assert.deepEqual([...location.searchParams], [...expected.searchParams]);
+      assert.match(response.headers.get('cache-control'), /no-store/);
+    }
+    const { response, html } = await read(path, target, headers);
+    assert.equal(response.status, 200);
+    assert.ok(html.includes(`<html lang="${target.language}"`));
+    assert.ok(html.includes(`rel="canonical" href="https://${target.host}/services/website-design"`));
+    checkAlternates(html, '/services/website-design');
+  }
+});
+
+test('other countries keep the Uganda site and explicit regional domains always win', async () => {
+  const browser = { 'user-agent': 'Mozilla/5.0', 'x-vercel-ip-country': 'US', 'x-country': 'AE' };
+  for (const country of ['UG', 'KE', 'CA', 'XX', 'T1']) {
+    const { response, html } = await read('/', markets[0], { ...browser, 'cf-ipcountry': country });
+    assert.equal(response.status, 200, country);
+    assert.ok(html.includes('<html lang="en-UG"'));
+  }
+  for (const [market, country] of [[markets[1], 'AE'], [markets[2], 'US']]) {
+    const { response, html } = await read('/contact', market, { ...browser, 'cf-ipcountry': country });
+    assert.equal(response.status, 200);
+    assert.ok(html.includes(`<html lang="${market.language}"`));
+  }
+});
+
+test('country redirects skip search crawlers, metadata, background requests and previews', async () => {
+  const headers = { 'user-agent': 'Mozilla/5.0', 'cf-ipcountry': 'US' };
+  for (const bot of ['Googlebot', 'bingbot', 'OAI-SearchBot', 'PerplexityBot', 'ChatGPT-User']) {
+    const { response, html } = await read('/', markets[0], { ...headers, 'user-agent': bot });
+    assert.equal(response.status, 200, bot);
+    assert.ok(html.includes('<link rel="canonical" href="https://weblery.com"'));
+  }
+  for (const path of ['/robots.txt', '/sitemap.xml', '/social-preview.png']) {
+    const { response } = await read(path, markets[0], headers);
+    assert.equal(response.status, 200, path);
+  }
+  const { response: flight } = await read('/contact?_rsc', markets[0], { ...headers, 'sec-fetch-dest': 'empty', rsc: '1' });
+  assert.equal(flight.status, 200);
+  assert.match(flight.headers.get('content-type'), /text\/x-component/);
+  const { response: prefetch } = await read('/contact', markets[0], { ...headers, purpose: 'prefetch' });
+  assert.equal(prefetch.status, 200);
+  const { response: api } = await read('/api/telegram', markets[0], headers);
+  assert.equal(api.status, 405);
+  const { response } = await read('/', { host: 'weblery.preview.workers.dev' }, headers);
+  assert.equal(response.status, 200);
+});
+
+test('legacy URLs redirect and preview queries canonicalize', async () => {
   const { response: old } = await read('/work/fort-haven');
   assert.equal(old.status, 308);
   assert.equal(new URL(old.headers.get('location'), base).pathname, '/our-work/fort-haven');
-  const { response: geo } = await read('/', markets[0], { 'x-vercel-ip-country': 'US', 'cf-ipcountry': 'AE' });
-  assert.equal(geo.status, 200);
   const { response: www } = await read('/about?utm_source=test', { host: 'www.weblery.com' });
   assert.equal(www.status, 308);
   assert.equal(www.headers.get('location'), 'https://weblery.com/about?utm_source=test');
@@ -249,7 +307,7 @@ test('Worker previews stay out of search and point to the production page', asyn
 test('search crawlers and visitors receive identical regional answers without JS', async () => {
   for (const market of markets) {
     for (const path of ['/', '/services/website-design', '/services/whatsapp-automation']) {
-      const { html } = await read(path, market, { 'user-agent': 'Mozilla/5.0' });
+      const { html } = await read(path, market, { 'user-agent': 'Mozilla/5.0', 'cf-ipcountry': 'UG' });
       const text = plainText(mainHtml(html));
       for (const bot of ['Googlebot', 'bingbot', 'OAI-SearchBot', 'PerplexityBot']) {
         const { response, html: body } = await read(path, market, { 'user-agent': bot });

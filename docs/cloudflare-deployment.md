@@ -23,7 +23,13 @@ The dashboard Worker name must match `name` in `wrangler.jsonc` and the `WORKER_
 
 ## Domains and runtime settings
 
-The deployed configuration routes `weblery.com/*` and `www.weblery.com/*` to the Worker in front of the existing proxied Pages DNS records. `us.weblery.com` and `ae.weblery.com` are Worker custom domains. These routes are declared in `wrangler.jsonc` so future deploys preserve them. The requested hostname determines the region. The preview script uses `--infer-origin-from-routes=false` so Wrangler preserves each request host instead of substituting the first Worker route. On localhost, append `?market=us` or `?market=ae` to preview a page. The workers.dev preview defaults to Uganda; canonical URLs intentionally point to the production domains.
+The deployed configuration routes `weblery.com/*` and `www.weblery.com/*` to the Worker in front of the existing proxied Pages DNS records. `us.weblery.com` and `ae.weblery.com` are Worker custom domains. These routes are declared in `wrangler.jsonc` so future deploys preserve them.
+
+For visits to the root domain or www, the Worker reads Cloudflare's `CF-IPCountry` header and falls back to [the Worker's country field](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties). US visitors go to `us.weblery.com`. Visitors from Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE go to `ae.weblery.com`. Other or unknown locations use `weblery.com`. The temporary 307 redirects preserve paths and query parameters and use `private, no-store`. No third-party IP lookup or country cookie is involved.
+
+Direct visits to either regional subdomain stay there. The final hostname determines the content, contact details and metadata. Known crawlers, sitemaps, robots files, API requests and static assets skip country redirects. The standard www redirect to the root domain remains permanent when no regional redirect applies.
+
+The preview script uses `--infer-origin-from-routes=false` so Wrangler preserves each request host. On localhost, append `?market=us` or `?market=ae` to preview a page. The workers.dev preview defaults to Uganda and canonical URLs point to production.
 
 The three-step project brief uses `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as Worker runtime secrets. With both configured, the form confirms delivery after Telegram accepts the message. Without them, step three opens an editable WhatsApp or email draft. The visitor sends the draft in their chosen app. If direct submission fails, the draft includes the details they entered. Keep credentials in the runtime or local ignored environment files.
 
@@ -31,7 +37,7 @@ The root layout loads Geist Sans from the pinned `geist` package. Next.js bundle
 
 The `IMAGES` binding enables OpenNext's Cloudflare image optimization. Image transformations are subject to the account's Cloudflare Images availability and usage pricing. The self-reference service binding is used by OpenNext for same-application requests. No R2 cache bucket is required for this app's request-rendered pages.
 
-The regional routing uses Edge middleware (`src/middleware.js`) because OpenNext labels Next.js Node middleware/proxy support experimental. Its routing behavior remains the same. Next.js may print a convention-deprecation warning during builds; the Edge path remains supported in the pinned version.
+The regional routing uses Edge middleware (`src/middleware.js`) because OpenNext labels Next.js Node middleware/proxy support experimental. Next.js may print a convention-deprecation warning during builds. The Edge path remains supported in the pinned version.
 
 ## Local verification
 
