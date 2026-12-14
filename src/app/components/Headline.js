@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useSpring } from "motion/react";
-import { ease, useQuiet } from "./Motion";
+import { useQuiet } from "./Motion";
 import WhatsApp from "./WhatsApp";
 
 function BrowserSymbol() {
@@ -39,18 +39,11 @@ export default function Headline({ children }) {
     x.set((event.clientX - box.left) * 2 / box.width - 1);
     y.set((event.clientY - box.top) * 2 / box.height - 1);
   }
-  function line(index) {
-    return {
-      initial: false,
-      animate: quiet ? { y: 0 } : { y: [30, 0] },
-      transition: { duration: 0.74, ease, delay: index * 0.075 },
-    };
-  }
   return <section className="hero" onPointerMove={move} onPointerLeave={() => { x.set(0); y.set(0); }}>
-    <motion.h1 style={{ "--x": x, "--y": y }}>
-      <motion.span {...line(0)}>Get found.</motion.span>{" "}
-      <motion.span {...line(1)}>Rank <span className="hero-symbol browser-symbol"><BrowserSymbol /></span> higher.</motion.span>{" "}
-      <motion.span {...line(2)}>Never miss a <span className="hero-symbol chat-symbol"><WhatsApp size="100%" /></span> lead.</motion.span>
+    <motion.h1 className="hero-title" style={{ "--x": x, "--y": y }}>
+      <span>Get found.</span>{" "}
+      <span>Rank <span className="hero-symbol browser-symbol"><BrowserSymbol /></span> higher.</span>{" "}
+      <span>Never miss a <span className="hero-symbol chat-symbol"><WhatsApp size="100%" /></span> lead.</span>
     </motion.h1>
     {children}
   </section>;

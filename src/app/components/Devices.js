@@ -20,13 +20,3 @@ export function Devices({ client, desktop, mobile }) {
     </motion.div>
   </div>;
 }
-
-export function RibbonMotion({ children }) {
-  const ref = useRef(null);
-  const quiet = useQuiet();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const spread = useTransform(scrollYProgress, [0, 0.55, 1], [0.95, 1.02, 1.055]);
-  return <motion.div ref={ref} className="ribbon-inner" style={{ scale: quiet ? 1 : spread }}>
-    {children}
-  </motion.div>;
-}

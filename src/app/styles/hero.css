@@ -5,7 +5,22 @@
   letter-spacing: -.062em;
   text-wrap: nowrap;
 }
-.hero h1 > span { display: block; }
+.hero-title > span { display: block; }
+.hero-copy .narrow-break { display: none; }
+@media (max-width: 680px) {
+  .hero-copy .wide-break { display: none; }
+  .hero-copy .narrow-break { display: inline; }
+}
+/* CSS starts with first paint so slow hydration never replays a visible headline. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hero-title > span { animation: hero-line-in .56s cubic-bezier(.2,.76,.22,1) backwards; }
+  .hero-title > span:nth-child(2) { animation-delay: .42s; }
+  .hero-title > span:nth-child(3) { animation-delay: .84s; }
+}
+@keyframes hero-line-in {
+  0% { opacity: 0; transform: translateY(.42em); clip-path: inset(0 -1em 99%); }
+  100% { opacity: 1; transform: translateY(0); clip-path: inset(-.24em -1em -.24em); }
+}
 .hero-symbol {
   display: inline-flex; justify-content: center; align-items: center; position: relative;
   vertical-align: -.023em; transition: scale .28s ease;
@@ -31,45 +46,54 @@
   .hero-symbol:hover { scale: 1.13; }
 }
 .hero > p {
-  max-width: min(32em, 90%); margin: clamp(26px,2.4vw,42px) auto 0;
+  max-width: 92%; margin: clamp(26px,2.4vw,42px) auto 0;
   font-size: clamp(18px,1.45vw,25px); letter-spacing: -.026em; color: var(--muted); text-wrap: balance;
 }
 .hero .actions { margin-top: 32px; }
 .ribbon { position: relative; overflow: clip; padding: 2vw 0 10px; margin: -2vw 0 calc(var(--space) - 10px); }
-.ribbon-inner { position: relative; display: flex; justify-content: center; gap: min(1.5vw,25px); }
+.ribbon-track { touch-action: pan-y pinch-zoom; user-select: none; }
+.ribbon-inner { margin: auto; position: relative; width: clamp(25vw, 29vw, 500px); aspect-ratio: 1.85; }
+.ribbon-slot { position: absolute; inset: 0; }
 .sample {
-  position: relative; flex: 0 0 min(29vw,500px); aspect-ratio: 1.85;
-  border-radius: clamp(12px,1.35vw,26px); overflow: hidden;
+  position: absolute; inset: 0; display: block; overflow: hidden; -webkit-user-drag: none;
+  border-radius: clamp(12px,1.35vw,26px); background: var(--mist);
   box-shadow: 0 0 0 1px #0c274512, 0 .6vw 2vw #1c446613;
-  transform: translateY(var(--shift,0)) rotate(var(--angle,0deg));
-  transition: transform .46s cubic-bezier(.2,.8,.18,1);
-  background: var(--mist);
+  transition: transform .4s cubic-bezier(.2,.8,.18,1);
 }
-.sample img { object-fit: cover; object-position: top; }
-.sample:nth-child(1) { --shift: 31%; --angle: -10deg; }
-.sample:nth-child(2) { --shift: 8%; --angle: -5deg; }
-.sample:nth-child(4) { --shift: 8%; --angle: 5deg; }
-.sample:nth-child(5) { --shift: 31%; --angle: 10deg; }
-.sample:hover, .sample:focus-visible { transform: translateY(calc(var(--shift,0%) - 5%)); }
-.ribbon .text-link { margin: clamp(68px,7.5vw,126px) auto 0; }
+.sample img { object-fit: cover; object-position: top; pointer-events: none; }
+@media (hover: hover) {
+  .sample:hover { transform: translateY(-4%); }
+}
+.ribbon-controls {
+  margin-top: clamp(60px,7vw,122px); display: flex; gap: 6px; justify-content: center; align-items: center;
+}
+.ribbon-controls button {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--mist); color: var(--ink); transition: background .2s;
+}
+.ribbon-controls button:hover { background: var(--sky); }
+.ribbon-controls button svg { width: 19px; height: 19px; }
+.ribbon-controls .text-link { margin-left: 18px; }
+@media (scripting: none) {
+  .ribbon-controls button { display: none; }
+  .ribbon-controls .text-link { margin: 0; }
+}
 
 @media (max-width: 900px) {
-  .sample:nth-child(1), .sample:nth-child(5) { display: none; }
   .hero h1 { font-size: 9.3vw; }
-  .sample { flex-basis: 39vw; }
-  .ribbon-inner { gap: 2.5vw; }
+  .ribbon-inner { width: 39vw; }
 }
 @media (max-width: 580px) {
   .hero { padding: clamp(55px, 16vw, 84px) 0 60px; }
   .hero h1 { font-size: 10.25vw; line-height: 1.12; letter-spacing: -.062em; }
-  .hero > p { max-width: 88%; font-size: 17px; }
+  .hero > p { font-size: clamp(14px, 4.35vw, 17px); }
   .hero .actions { margin-top: 26px; }
-  .sample { flex-basis: 62vw; }
   .ribbon { padding-top: 22px; margin-top: -22px; }
-  .ribbon-inner { gap: 4vw; }
-  .ribbon .text-link { font-size: 16px; margin-top: 52px; }
+  .ribbon-inner { width: 62vw; }
+  .ribbon-controls { margin-top: 48px; gap: 4px; }
+  .ribbon-controls .text-link { font-size: 16px; margin-left: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-symbol, .hero-symbol:hover { transform: rotate(var(--tilt)); scale: 1; }
-  .sample, .sample:hover { transform: translateY(var(--shift,0)) rotate(var(--angle,0deg)); }
+  .sample:hover { transform: none; }
 }

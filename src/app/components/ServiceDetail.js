@@ -9,13 +9,14 @@ import { Reveal } from "./Motion";
 import SearchExample from "./SearchExample";
 import { WorkRibbon } from "./Work";
 import Actions from "./Actions";
+import PageIntro from "./PageIntro";
 import PageSchema from "./PageSchema";
 import FaqSection from "./FaqSection";
 import Closing from "./Closing";
 
 const content = {
   website: {
-    heading: "Website design for search and AI.",
+    heading: ["Website design", "for search and AI."],
     subheading: "How we build for search.",
     steps: [
       ["Search engine optimization (SEO)", "We match each page to a customer need, write descriptive titles and connect related pages. We check mobile speed, redirects and the sitemap before launch."],
@@ -25,7 +26,7 @@ const content = {
     next: ["Explore WhatsApp automation", "/services/whatsapp-automation"],
   },
   whatsapp: {
-    heading: "WhatsApp replies after hours.",
+    heading: ["WhatsApp", "replies after hours."],
     subheading: "What happens after “Hi”?",
     steps: [
       ["Instant replies", "An AI assistant uses your approved information to answer questions about services, hours and pricing, even at night."],
@@ -52,12 +53,9 @@ export default async function ServiceDetail({ service }) {
   const path = website ? "/services/website-design" : "/services/whatsapp-automation";
   return <>
     <PageSchema path={path} />
-    <Reveal as="header" className="page-intro shell">
-      <Link href="/services" className="page-label">Our services</Link>
-      <h1>{info.heading}</h1>
-      <p>{region[service]}</p>
-      <Actions interest={service} />
-    </Reveal>
+    <PageIntro title={info.heading} label={<Link href="/services">Our services</Link>} actions={<Actions interest={service} />}>
+      {region[service]}
+    </PageIntro>
     {website ? <WorkRibbon /> : <AfterHours photo={project.image} />}
     <section className="shell section split steps">
       <div>

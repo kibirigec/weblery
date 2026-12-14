@@ -15,7 +15,8 @@ body.gt-america { --studio-font: "GT America Standard", "Helvetica Neue"; }
 
 :root {
   --ink: #0a1627;
-  --muted: #4d5b6c;
+  --muted: #00000099;
+  --text-muted: var(--muted);
   --sky: #b6dfff;
   --mist: #eaf6ff;
   --line: #dce4ea;

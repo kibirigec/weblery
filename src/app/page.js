@@ -2,6 +2,7 @@ import PageSchema from "@/app/components/PageSchema";
 import { getMarket, pageMetadata } from "@/lib/seo";
 import { REGIONS } from "@/config/regions";
 import { HOME_FAQS } from "@/config/faqs";
+import { HeroCopy } from "./components/PageIntro";
 import Headline from "./components/Headline";
 import { SelectedWork, WorkRibbon } from "./components/Work";
 import SearchExample from "./components/SearchExample";
@@ -20,7 +21,7 @@ export default async function Home() {
   return <>
     <PageSchema path="/" />
     <Headline>
-      <p>{region.intro}</p>
+      <HeroCopy>{region.intro}</HeroCopy>
       <Actions />
     </Headline>
     <WorkRibbon />

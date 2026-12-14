@@ -5,6 +5,7 @@ import { chatUrl } from "@/lib/whatsapp";
 import { SERVICES } from "@/config/enquiry";
 import WhatsApp from "../components/WhatsApp";
 import { Reveal } from "../components/Motion";
+import { HeroCopy, HeroTitle } from "../components/PageIntro";
 import Flight from "../components/Flight";
 import Brief from "./Brief";
 
@@ -27,15 +28,15 @@ export default async function Contact({ searchParams }) {
   return <>
     <PageSchema path="/contact" />
     <section className="shell section brief-page">
-      <Reveal className="brief-intro">
-        <h1>Let’s talk.</h1>
-        <p>Share a quick brief in three steps, or start a conversation now.</p>
+      <header className="brief-intro">
+        <HeroTitle lines={["Let’s", "talk."]} />
+        <HeroCopy compact>Share a quick brief in three steps, or start a conversation now.</HeroCopy>
         <a href={chatUrl(market)} className="button ink" target="_blank" rel="noopener noreferrer">
           <WhatsApp /> Chat on WhatsApp
         </a>
         <a className="text-link" href="mailto:hello@weblery.com">hello@weblery.com <ArrowUpRight /></a>
         <Flight />
-      </Reveal>
+      </header>
       <Brief key={service} initialService={service} direct={direct} />
       <noscript><style>{".brief {display:none}"}</style></noscript>
     </section>
