@@ -23,7 +23,7 @@ export default function Gallery({ client, gallery }) {
       )}
     </div>
     <Swap key={item.type} direction={index === 0 ? -1 : 1} className={`gallery-frame ${item.type}`} tabIndex={0} role="region" aria-label={`${client} ${item.type} website preview`}>
-      <img loading="lazy" src={item.src} alt={`Full ${item.type} page for ${client}`} />
+      <img loading="lazy" decoding="async" width={item.width} height={item.height} src={item.src} alt={`Full ${item.type} page for ${client}`} />
     </Swap>
   </Reveal>;
 }

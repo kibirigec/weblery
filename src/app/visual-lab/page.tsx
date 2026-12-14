@@ -1,8 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import VisualLab from '../components/visual-lab/VisualLab';
 
-export const metadata = {
-  title: 'Visual Lab | Design System',
-};
+export function generateMetadata() {
+  return pageMetadata("/visual-lab");
+}
 
 export default function VisualLabPage() {
   return <VisualLab />;

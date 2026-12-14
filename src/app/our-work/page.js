@@ -1,7 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import PageIntro from "../components/PageIntro";
 import PageSchema from "../components/PageSchema";
 import { WorkGrid } from "../components/Work";
 import Closing from "../components/Closing";
+
+export function generateMetadata() {
+  return pageMetadata("/our-work");
+}
 
 export default function Work() {
   return <>

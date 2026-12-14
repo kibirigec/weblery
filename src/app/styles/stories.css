@@ -89,6 +89,7 @@
 .search-modes button[aria-pressed="true"] { color: var(--ink); }
 .search-modes span { z-index: -1; position: absolute; inset: 0; border-radius: inherit; background: var(--sky); }
 .search-description { min-height: 9em; }
+.search-inactive { display: none; }
 .search-description h3 { font-size: clamp(27px,2.2vw,40px); letter-spacing: -.045em; }
 .search-description p { max-width: 35ch; margin-top: 14px; font-size: clamp(18px,1.45vw,24px); color: var(--muted); text-wrap: pretty; }
 .search-visual { padding: clamp(24px,4.5vw,80px); background: var(--mist); border-radius: 26px; }
@@ -194,4 +195,6 @@
 @media (scripting: none) {
   .search-modes, .work-filters, .spot-buttons, .reply-demo, .gallery-tools button, .menu-button { display: none; }
   .search-description { margin-top: 32px; }
+  .search-inactive { display: block; margin-top: 28px; }
+  .search-inactive h3 { font-size: 24px; margin-block: 14px; }
 }

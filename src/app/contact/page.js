@@ -1,11 +1,16 @@
+import PageSchema from "@/app/components/PageSchema";
 import { ArrowUpRight } from "lucide-react";
-import { getMarket } from "@/lib/seo";
+import { getMarket, pageMetadata } from "@/lib/seo";
 import { chatUrl } from "@/lib/whatsapp";
 import { SERVICES } from "@/config/enquiry";
 import WhatsApp from "../components/WhatsApp";
 import { Reveal } from "../components/Motion";
 import Flight from "../components/Flight";
 import Brief from "./Brief";
+
+export function generateMetadata() {
+  return pageMetadata("/contact");
+}
 
 const nextSteps = [
   ["A quick conversation", "We’ll ask what customers need from you and where they tend to get stuck. A link or an example message is enough to get started."],
@@ -20,6 +25,7 @@ export default async function Contact({ searchParams }) {
   const direct = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
 
   return <>
+    <PageSchema path="/contact" />
     <section className="shell section brief-page">
       <Reveal className="brief-intro">
         <h1>Let’s talk.</h1>

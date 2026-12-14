@@ -1,17 +1,20 @@
 import { MARKETS, marketAlternates } from "../config/markets";
-import { PROJECTS } from "../config/projects";
+import { publishedProjects } from "../config/projects.mjs";
 import { SEO_PAGES } from "../config/seo-pages";
 import { getMarket } from "../lib/seo";
 
 export default async function sitemap() {
-  const marketKey = await getMarket();
-  const market = MARKETS[marketKey];
-  const paths = [
-    ...Object.entries(SEO_PAGES).filter(([, page]) => !page.noindex).map(([path]) => path),
-    ...PROJECTS.filter(project => !project.comingSoon).map(project => `/our-work/${project.slug}`),
+  const { origin, language } = MARKETS[await getMarket()];
+  function entry(path) {
+    const languages = marketAlternates(path);
+    return { url: languages[language], alternates: { languages } };
+  }
+  return [
+    ...Object.keys(SEO_PAGES).filter(path => !SEO_PAGES[path].noindex).map(entry),
+    ...publishedProjects.map(project => ({
+      ...entry(`/our-work/${project.slug}`),
+      images: [project.image, ...project.gallery.map(item => item.poster || item.src)]
+        .map(src => new URL(src, origin).href),
+    })),
   ];
-  return paths.map(path => ({
-    url: `${market.origin}${path === "/" ? "" : path}`,
-    alternates: { languages: marketAlternates(path) },
-  }));
 }

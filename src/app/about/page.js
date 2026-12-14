@@ -1,12 +1,17 @@
+import PageSchema from "@/app/components/PageSchema";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { getMarket } from "@/lib/seo";
+import { getMarket, pageMetadata } from "@/lib/seo";
 import { REGIONS } from "@/config/regions";
 import { Reveal } from "../components/Motion";
 import PageIntro from "../components/PageIntro";
 import { SelectedWork } from "../components/Work";
 import Closing from "../components/Closing";
+
+export function generateMetadata() {
+  return pageMetadata("/about");
+}
 
 const photos = [
   ["/images/about/black.jpeg", "A designer working at a laptop"],
@@ -17,6 +22,7 @@ const photos = [
 export default async function About() {
   const region = REGIONS[await getMarket()];
   return <>
+    <PageSchema path="/about" />
     <PageIntro title="We’re Weblery.">We’re a small design and automation studio. We build websites that help people find you and WhatsApp conversations that help them take the next step.</PageIntro>
     <div className="shell section studio-photos">
       {photos.map(([src, alt], i) => (

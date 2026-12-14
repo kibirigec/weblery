@@ -13,7 +13,21 @@ const markets = [
 ];
 const paths = ['/', '/about', '/services', '/services/website-design', '/services/whatsapp-automation', '/our-work', '/contact', '/privacy', '/terms', '/our-work/fort-haven', '/our-work/flex-impressions', '/our-work/hg-garage', '/our-work/nirvan-restaurant', '/our-work/blushe', '/our-work/mjkprints'];
 const htmlTag = (html, name, value) => [...html.matchAll(/<meta\s+[^>]*>/g)].map(match => match[0]).find(tag => tag.includes(`${name}="${value}"`));
-const schemaObjects = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+const schemaObjects = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
+  const schema = JSON.parse(match[1]);
+  assert.equal(schema['@context'], 'https://schema.org');
+  return schema['@graph'] ?? [schema];
+});
+const plainText = html => html.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"');
+const mainHtml = html => (html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+const canonicalUrl = (host, path) => 'https://' + host + (path === '/' ? '' : path);
+function checkAlternates(markup, path) {
+  const links = [...markup.matchAll(/<(?:xhtml:)?link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)];
+  assert.equal(links.length, markets.length + 1, 'regional links for ' + path);
+  const actual = Object.fromEntries(links.map(([, lang, url]) => [lang, url]));
+  for (const { language, host } of markets) assert.equal(actual[language], canonicalUrl(host, path));
+  assert.equal(actual['x-default'], canonicalUrl(markets[0].host, path));
+}
 async function read(path, market = markets[0], headers = {}) {
   // Node 22 fetch ignores custom Host headers; use HTTP directly to exercise real hosts.
   return new Promise((resolve, reject) => {
@@ -37,16 +51,46 @@ for (const market of markets) {
       const { response, html } = await read(path, market);
       assert.equal(response.status, 200, path);
       assert.ok(html.includes(`<html lang="${market.language}"`), path);
-      const canonical = `https://${market.host}${path === '/' ? '' : path}`;
-      assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`), `canonical: ${path}`);
-      assert.ok(html.includes('hrefLang="x-default"') || html.includes('hreflang="x-default"'), `hreflang: ${path}`);
+      const canonical = canonicalUrl(market.host, path);
+      const head = html.split('</head>')[0];
+      assert.deepEqual([...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(match => match[1]), [canonical]);
+      checkAlternates(head, path);
       assert.ok(!htmlTag(html, 'name', 'robots')?.includes('noindex'), path);
       const title = html.match(/<title>(.*?)<\/title>/)?.[1];
       assert.ok(title && !titles.has(title), `unique title: ${path}`); titles.add(title);
       const description = htmlTag(html, 'name', 'description');
       assert.ok(description && !descriptions.has(description), `unique description: ${path}`); descriptions.add(description);
-      assert.ok(htmlTag(html, 'property', 'og:image'), `social image: ${path}`);
-      assert.ok(schemaObjects(html).length, `structured data: ${path}`);
+      const image = htmlTag(head, 'property', 'og:image')?.match(/content="([^"]+)"/)?.[1];
+      assert.equal(new URL(image).host, market.host);
+      assert.ok(existsSync('public' + new URL(image).pathname), image);
+      assert.ok(htmlTag(head, 'property', 'og:image:alt') && htmlTag(head, 'name', 'twitter:image:alt'), path);
+      const graph = schemaObjects(html);
+      const page = graph.find(item => item['@id'] === canonical + '#webpage');
+      assert.equal(page?.url, canonical);
+      assert.equal(page.inLanguage, market.language);
+      assert.equal(page.isPartOf['@id'], graph.find(item => item['@type'] === 'WebSite')['@id']);
+      const org = graph.find(item => item['@type'] === 'Organization');
+      assert.equal(page.publisher['@id'], org['@id']);
+      const local = org.contactPoint.find(contact => contact.url === 'https://' + market.host + '/contact');
+      assert.ok(html.includes('href="tel:' + local.telephone + '"'), path);
+      assert.equal(plainText(title), page.name + ' | Weblery');
+      if (path !== '/') {
+        const trail = graph.find(item => item['@id'] === page.breadcrumb['@id']);
+        assert.equal(trail.itemListElement.at(-1).item, canonical);
+      }
+      if (path.startsWith('/services/') || path.startsWith('/our-work/')) {
+        const entity = graph.find(item => item['@id'] === page.mainEntity['@id']);
+        assert.equal(entity.url, canonical);
+        assert.equal(entity.mainEntityOfPage['@id'], page['@id']);
+        assert.equal((entity.provider ?? entity.creator)['@id'], org['@id']);
+        assert.ok(plainText(mainHtml(html)).includes(entity.description), path);
+        if (entity['@type'] === 'Service') assert.equal(entity.areaServed.name, local.areaServed.name);
+      }
+      if (page['@type'] === 'CollectionPage') {
+        const list = page.mainEntity.itemListElement.map(entry => entry.item);
+        const visible = [...mainHtml(html).matchAll(/<a\b[^>]*href="(\/(?:services|our-work)\/[^"]+)"/g)];
+        assert.deepEqual(list, visible.map(match => canonicalUrl(market.host, match[1])));
+      }
       assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `one main heading: ${path}`);
     }
   });
@@ -56,11 +100,24 @@ for (const market of markets) {
     const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
     assert.equal(locations.length, paths.length);
     assert.deepEqual(new Set(locations), new Set(paths.map(path => `https://${market.host}${path === '/' ? '' : path}`)));
+    for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const path = new URL(entry.match(/<loc>(.*?)<\/loc>/)[1]).pathname;
+      checkAlternates(entry, path);
+      if (path.startsWith('/our-work/')) {
+        const images = [...entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g)];
+        assert.ok(images.length >= 2, path);
+        for (const [, src] of images) {
+          const url = new URL(src);
+          assert.equal(url.host, market.host);
+          assert.ok(existsSync('public' + decodeURIComponent(url.pathname)), src);
+        }
+      }
+    }
     assert.ok(!/onboarding|visual-lab|harding-and-co|hope-foundation/.test(sitemap));
     const { html: robots } = await read('/robots.txt', market);
     assert.ok(robots.includes(`Sitemap: https://${market.host}/sitemap.xml`));
-    assert.ok(robots.includes('Allow: /'));
-    assert.ok(!robots.includes('Disallow: /_next'));
+    assert.deepEqual(robots.match(/^(?:User-agent|Allow|Disallow):.*$/gim)?.map(line => line.toLowerCase()),
+      ['user-agent: *', 'allow: /', 'disallow: /api/']);
   });
 }
 
@@ -73,14 +130,26 @@ test('FAQs and correct region content are available in the initial HTML', async 
     assert.ok(html.includes(({ 'en-UG': 'room for two', 'en-US': 'oil change', 'en-AE': 'reserve a table' })[market.language]));
     assert.match(html, /SEO, AEO and GEO/);
     assert.match(html, /WhatsApp automation/);
-    const faq = schemaObjects(html).find(item => item['@type'] === 'FAQPage');
-    assert.equal(faq.mainEntity.length, 5);
-    for (const item of faq.mainEntity) assert.ok(html.includes(item.acceptedAnswer.text.replace(/'/g, '&#x27;')) || html.includes(item.acceptedAnswer.text));
+    const questions = new Set();
+    for (const path of ['/', '/services', '/services/website-design', '/services/whatsapp-automation']) {
+      const doc = path === '/' ? html : (await read(path, market)).html;
+      const faq = schemaObjects(doc).find(item => item['@type'] === 'FAQPage');
+      const url = canonicalUrl(market.host, path);
+      assert.equal(faq['@id'], url + '#faq');
+      assert.equal(faq.isPartOf['@id'], url + '#webpage');
+      const answers = [...mainHtml(doc).matchAll(/<details id="([^"]+)"><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)];
+      assert.ok(answers.length >= 4, path);
+      assert.deepEqual(faq.mainEntity.map(q => [q['@id'], q.name, q.acceptedAnswer.text]),
+        answers.map(([, id, question, answer]) => [url + '#' + id, plainText(question), plainText(answer)]));
+      for (const { name } of faq.mainEntity) {
+        assert.ok(!questions.has(name), 'repeated question: ' + name);
+        questions.add(name);
+      }
+    }
   }
   for (const slug of ['website-design', 'whatsapp-automation']) {
     const { html } = await read(`/services/${slug}`);
     const schemas = schemaObjects(html);
-    assert.equal(schemas.find(item => item['@type'] === 'FAQPage').mainEntity.length, 3);
     assert.ok(schemas.some(item => item['@type'] === 'Service'));
   }
 });
@@ -89,7 +158,10 @@ test('unknown and unpublished projects return HTTP 404', async () => {
   for (const path of ['/our-work/does-not-exist', '/our-work/harding-and-co', '/does-not-exist']) {
     const { response, html } = await read(path);
     assert.equal(response.status, 404, path);
-    assert.ok(html.includes('noindex'), path);
+    const head = html.split('</head>')[0];
+    assert.ok(htmlTag(head, 'name', 'robots')?.includes('noindex'), path);
+    assert.doesNotMatch(head, /rel="(?:canonical|alternate)"|content="index, follow/);
+    assert.match(head, /<title>Page not found/);
   }
 });
 
@@ -151,13 +223,58 @@ test('rendered internal links resolve and local image sources exist', async () =
 test('the animated service examples and published case studies have readable server content', async () => {
   for (const [i, market] of markets.entries()) {
     const { html } = await read('/', market);
-    const content = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    const content = mainHtml(html);
     assert.match(content, /WhatsApp example/);
     assert.ok(content.includes(['Weekend stays in Kampala', 'Oil change near me', 'Terrace restaurant Dubai'][i]));
+    assert.match(content, /Answer engine optimization/);
+    assert.match(content, /Generative engine optimization/);
+    assert.equal((content.match(/class="example-query"/g) || []).length, 3);
+    assert.match(content, /class="search-window"[^>]+data-nosnippet/);
     assert.match(content, /Selected work/);
     assert.doesNotMatch(content, /style="[^"]*opacity:0[;"]/);
   }
   const { html } = await read('/our-work');
   const slugs = new Set([...html.matchAll(/<a\b[^>]*href="(\/our-work\/[^"]+)"/g)].map(match => match[1]));
   assert.deepEqual(slugs, new Set(paths.filter(path => path.startsWith('/our-work/'))));
+});
+
+test('Worker previews stay out of search and point to the production page', async () => {
+  const { html } = await read('/services/website-design', { host: 'weblery.preview.workers.dev' });
+  assert.ok(htmlTag(html, 'name', 'robots')?.includes('noindex'));
+  assert.ok(html.includes('rel="canonical" href="https://weblery.com/services/website-design"'));
+  assert.ok(!html.includes('rel="alternate" hrefLang='));
+});
+
+test('search crawlers and visitors receive identical regional answers without JS', async () => {
+  for (const market of markets) {
+    for (const path of ['/', '/services/website-design', '/services/whatsapp-automation']) {
+      const { html } = await read(path, market, { 'user-agent': 'Mozilla/5.0' });
+      const text = plainText(mainHtml(html));
+      for (const bot of ['Googlebot', 'bingbot', 'OAI-SearchBot', 'PerplexityBot']) {
+        const { response, html: body } = await read(path, market, { 'user-agent': bot });
+        assert.equal(response.status, 200, bot);
+        assert.ok(!response.headers.get('x-robots-tag')?.includes('noindex'));
+        const head = body.split('</head>')[0];
+        assert.ok(head.includes('rel="canonical" href="' + canonicalUrl(market.host, path) + '"'), bot);
+        assert.ok(head.includes('<title>') && htmlTag(head, 'name', 'description'), bot);
+        assert.doesNotMatch(head, /noindex|nosnippet|nocache/i);
+        assert.equal(plainText(mainHtml(body)), text, bot + ' content ' + path);
+      }
+    }
+  }
+});
+
+test('the ribbon and phone frames use generated previews, not full gallery captures', async () => {
+  for (const market of markets) {
+    const { html } = await read('/', market);
+    const sources = [...mainHtml(html).matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(([, src]) => {
+      const url = new URL(src.replaceAll('&amp;', '&'), base);
+      return url.searchParams.get('url') || url.pathname;
+    });
+    const previews = sources.filter(src => src.startsWith('/portfolio/previews/'));
+    assert.ok(previews.some(src => src.endsWith('-desktop.webp')));
+    assert.ok(previews.some(src => src.endsWith('-mobile.webp')));
+    for (const src of previews) assert.ok(existsSync('public' + src), src);
+    assert.ok(!sources.some(src => /capture|iPhone|mobile\.(?:jpg|png)$/i.test(src)));
+  }
 });

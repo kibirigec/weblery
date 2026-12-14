@@ -19,7 +19,7 @@ export default function Spotlight({ slides }) {
       <motion.div key={slide.slug} className="spot-image"
         initial={{ opacity: 0, scale: quiet ? 1 : 1.06 }} animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }} transition={{ duration: quiet ? 0 : 0.56, ease }}>
-        <Image src={slide.image} fill alt="" sizes="(max-width: 1600px) 90vw, 1440px" />
+        <Image src={slide.image} fill alt={slide.imageAlt} sizes="(max-width: 1600px) 90vw, 1440px" />
       </motion.div>
     </AnimatePresence>
     <div className="spot-label">Selected work <span>/</span> {slide.group}</div>

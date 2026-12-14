@@ -22,12 +22,12 @@ export default function PortfolioGrid({ cards }) {
     </div>
     <p className="sr-only" aria-live="polite">{shown.length} projects</p>
     <div className="work-grid">
-      {shown.map(({ slug, image, client, serviceDescription }, i) => (
+      {shown.map(({ slug, image, imageAlt, client, serviceDescription }, i) => (
         <motion.article key={slug} layout={quiet ? false : "position"} transition={{ duration: 0.45 }}>
           <Reveal delay={i % 2 * 0.07}>
             <Link href={`/our-work/${slug}`} className="project">
               <div className="project-image">
-                <Image src={image} alt={client} fill loading={i === 0 ? "eager" : "lazy"} sizes="(max-width: 800px) 92vw, (max-width: 1400px) 44vw, 620px" />
+                <Image src={image} alt={imageAlt} fill loading={i === 0 ? "eager" : "lazy"} sizes="(max-width: 800px) 92vw, (max-width: 1400px) 44vw, 620px" />
               </div>
               <h2>{client} <ArrowUpRight /></h2>
               <p>{serviceDescription}</p>

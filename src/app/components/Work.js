@@ -4,15 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { RibbonMotion } from "./Devices";
 import PortfolioGrid from "./PortfolioGrid";
 import Spotlight from "./Spotlight";
-import { PROJECTS } from "@/config/projects";
+import { publishedProjects as projects, portfolioOrder, previewPath } from "@/config/projects.mjs";
 import { REGIONS } from "@/config/regions";
 import { getMarket } from "@/lib/seo";
 
-const projects = PROJECTS.filter(p => !p.comingSoon);
-
-function projectCard(slug) {
-  const { client, image, group, serviceDescription } = projects.find(project => project.slug === slug);
-  return { slug, client, image, group, serviceDescription };
+function projectCard({ slug, client, image, imageAlt, group, serviceDescription }) {
+  return { slug, client, image, imageAlt, group, serviceDescription };
 }
 
 export async function WorkRibbon() {
@@ -20,10 +17,10 @@ export async function WorkRibbon() {
   return (
     <section className="ribbon" aria-label="Featured websites">
       <RibbonMotion>
-        {featured.map(slug => {
+        {featured.map((slug, i) => {
           const project = projects.find(item => item.slug === slug);
           return <Link href={`/our-work/${slug}`} key={slug} className="sample" aria-label={`View ${project.client} website project`}>
-            <Image src={project.previewImage ?? project.gallery[0].src} alt={`${project.client} homepage`} fill
+            <Image src={previewPath(slug, "desktop")} alt={`${project.client} homepage`} fill loading={i === 2 ? "eager" : "lazy"}
               sizes="(max-width: 580px) 62vw, (max-width: 900px) 39vw, (max-width: 1700px) 29vw, 500px" />
           </Link>;
         })}
@@ -40,11 +37,10 @@ export async function SelectedWork() {
     us: ["hg-garage", "flex-impressions", "fort-haven"],
     ae: ["nirvan-restaurant", "fort-haven", "flex-impressions"],
   };
-  return <Spotlight slides={selections[market].map(projectCard)} />;
+  return <Spotlight slides={selections[market].map(slug => projectCard(projects.find(p => p.slug === slug)))} />;
 }
 
 export async function WorkGrid() {
   const { featured } = REGIONS[await getMarket()];
-  const slugs = [...new Set([...featured.slice(1, 4), ...projects.map(p => p.slug)])];
-  return <PortfolioGrid cards={slugs.map(projectCard)} />;
+  return <PortfolioGrid cards={portfolioOrder(featured).map(projectCard)} />;
 }

@@ -1,6 +1,8 @@
 export const PROJECTS = [
   {
     slug: "fort-haven",
+    design: "Hotel Booking Website",
+    imageAlt: "Fort Haven’s garden and guest entrance at dusk",
     group: "Hospitality",
     question: "What’s it like to stay here?",
     story: "A room name tells you very little about a weekend away. We started with the grounds, then let guests explore the rooms and amenities before choosing a stay.",
@@ -13,12 +15,14 @@ export const PROJECTS = [
     link: "https://forthavenug.com",
     image: "/portfolio/forthaven/forthavenmainimage.jpg",
     gallery: [
-      { type: "desktop", src: "/portfolio/forthaven/full-capture-fort-haven.png" },
-      { type: "mobile", src: "/portfolio/forthaven/forthavenug.com_(iPhone 14 Pro Max).png" }
+      { type: "desktop", src: "/portfolio/forthaven/full-capture-fort-haven.png", width: 2688, height: 11076 },
+      { type: "mobile", width: 1290, height: 16384, src: "/portfolio/forthaven/forthavenug.com_(iPhone 14 Pro Max).png" }
     ]
   },
   {
     slug: "flex-impressions",
+    design: "Event Portfolio Website",
+    imageAlt: "A wedding stage with floral arrangements and coloured lighting",
     group: "Services",
     question: "Can you bring my idea to life?",
     story: "The first thing a couple wants to see is what a venue could look like. Full-screen event photography lets them explore the team’s work before asking for a quote.",
@@ -31,12 +35,14 @@ export const PROJECTS = [
     link: "https://flexeventsug.com",
     image: "/portfolio/flexevents/weddingmain.jpeg",
     gallery: [
-      { type: "desktop", src: "/portfolio/flexevents/flex_desktop.png" },
-      { type: "mobile", src: "/portfolio/flexevents/flex_mobile.png" }
+      { type: "desktop", src: "/portfolio/flexevents/flex_desktop.png", width: 2000, height: 6841 },
+      { type: "mobile", width: 1290, height: 16384, src: "/portfolio/flexevents/flex_mobile.png" }
     ]
   },
   {
     slug: "hg-garage",
+    design: "Auto Repair Website",
+    imageAlt: "A mechanic holding a wrench in a repair workshop",
     group: "Services",
     question: "Can you work on my car?",
     story: "Someone looking for a repair on their phone needs a service list and a way to reach the workshop. We put both within easy reach of the homepage.",
@@ -49,12 +55,14 @@ export const PROJECTS = [
     link: "https://hg-garage.com",
     image: "/portfolio/hg-garage/main.jpeg",
     gallery: [
-      { type: "desktop", src: "/portfolio/hg-garage/hg-garage-desktop.png" },
-      { type: "mobile", src: "/portfolio/hg-garage/hg-garage-mobile.png" }
+      { type: "desktop", src: "/portfolio/hg-garage/hg-garage-desktop.png", width: 2000, height: 7339 },
+      { type: "mobile", width: 1290, height: 16384, src: "/portfolio/hg-garage/hg-garage-mobile.png" }
     ]
   },
   {
     slug: "nirvan-restaurant",
+    design: "Menu & Booking Website",
+    imageAlt: "Glazed chicken wings with fresh herbs",
     group: "Hospitality",
     question: "What’s on the menu tonight?",
     story: "People often choose a restaurant on a phone, minutes before heading out. The menu pairs each dish with photography and keeps reservations close by.",
@@ -67,12 +75,14 @@ export const PROJECTS = [
     underMaintenance: true,
     image: "/portfolio/nirvan/nirvan_main.jpg",
     gallery: [
-      { type: "desktop", src: "/portfolio/nirvan/desktop.jpg" },
-      { type: "mobile", src: "/portfolio/nirvan/mobile.jpg" }
+      { type: "desktop", src: "/portfolio/nirvan/desktop.jpg", width: 2000, height: 7317 },
+      { type: "mobile", width: 1290, height: 16384, src: "/portfolio/nirvan/mobile.jpg" }
     ]
   },
   {
     slug: "blushe",
+    design: "Fashion E-commerce Website",
+    imageAlt: "Fashion illustrations in an online boutique collection",
     group: "Retail",
     question: "How will this look on me?",
     story: "The clothes take up most of the screen. Visitors can go from a collection to a closer look at a garment without losing their place in the shop.",
@@ -84,7 +94,6 @@ export const PROJECTS = [
     deliverables: ["3D Models", "Online Store", "UI/UX Design", "Conversion Optimization", "E-commerce Development",],
     underMaintenance: true,
     image: "/portfolio/blushe/main.jpg",
-    previewImage: "/portfolio/blushe/previewimage.png",
     gallery: [
       {
         type: "desktop",
@@ -96,6 +105,8 @@ export const PROJECTS = [
   },
   {
     slug: "mjkprints",
+    design: "Digital Planner Store",
+    imageAlt: "A weekly planner displayed on a phone",
     group: "Retail",
     question: "What happens after I pay?",
     story: "For a digital product, delivery is part of the website. We connected the store to email so a customer can open a planner as soon as payment clears.",
@@ -108,8 +119,8 @@ export const PROJECTS = [
     link: "https://mjkprints.store",
     image: "/portfolio/mjkprints/main.jpg",
     gallery: [
-      { type: "desktop", src: "/portfolio/mjkprints/desktop.jpg" },
-      { type: "mobile", src: "/portfolio/mjkprints/mobile.jpg" }
+      { type: "desktop", src: "/portfolio/mjkprints/desktop.jpg", width: 2000, height: 7421 },
+      { type: "mobile", width: 1290, height: 16384, src: "/portfolio/mjkprints/mobile.jpg" }
     ]
   },
   {
@@ -158,3 +169,14 @@ export const PROJECTS = [
   },
 
 ];
+
+export const publishedProjects = PROJECTS.filter(project => !project.comingSoon);
+
+export function previewPath(slug, type) {
+  return `/portfolio/previews/${slug}-${type}.webp`;
+}
+
+export function portfolioOrder(featured) {
+  const slugs = new Set([...featured.slice(1, 4), ...publishedProjects.map(project => project.slug)]);
+  return [...slugs].map(slug => publishedProjects.find(project => project.slug === slug));
+}

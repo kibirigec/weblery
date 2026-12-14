@@ -23,7 +23,7 @@ export function AfterHours({ photo }) {
 
 export function Handoff({ market }) {
   const [title, request, when, next] = handoffs[market];
-  return <Reveal className="handoff">
+  return <Reveal className="handoff" data-nosnippet="">
     <span>Sample handover <ArrowDownRight /></span>
     <h3>{title}</h3>
     <p><UserRound />{request}</p>

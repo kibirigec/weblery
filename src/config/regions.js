@@ -1,6 +1,10 @@
 // Local examples and language follow the requested domain, including on first render.
 export const REGIONS = {
   ug: {
+    awayMessage: "Thanks for asking about a stay. Our team is offline now. What date are you arriving, how many nights will you stay and how many guests are coming? We’ll confirm availability when we reopen.",
+    designExample: "At Fort Haven, the question is whether a room suits the stay. Guests can check the amenities on their phones and start a reservation without going back to the homepage.",
+    website: "Weblery builds mobile-friendly websites for businesses in Uganda. We include SEO, AEO and GEO so customers can find your services and ask for a quote.",
+    whatsapp: "Weblery sets up WhatsApp automation for businesses in Uganda. Answer after-hours enquiries, collect booking details and pass requests to your team.",
     intro: "We design websites for Google and AI search, and automate WhatsApp replies to catch leads after hours.",
     example: "A guest searching for a weekend stay in Kampala can find your rooms, check the amenities and ask about availability in one tap.",
     message: "Hi, do you have a room for two this weekend?",
@@ -11,6 +15,10 @@ export const REGIONS = {
     featured: ["hg-garage", "fort-haven", "blushe", "flex-impressions", "nirvan-restaurant"],
   },
   us: {
+    awayMessage: "Thanks for reaching out. The shop is closed for the day. What service do you need, and what’s your vehicle’s year and model? We’ll check the schedule when we open.",
+    designExample: "A driver looking at H&G Garage on a phone can find a service and request an appointment in the same visit. We kept the quote request close to the list of repairs.",
+    website: "Weblery designs websites for US businesses with SEO, AEO and GEO included. Help customers find a local service, compare options and request an appointment.",
+    whatsapp: "Weblery automates WhatsApp replies for US businesses. Collect service details after hours, schedule appointments and route questions to a person.",
     intro: "We build websites for Google and AI search, and automate WhatsApp replies so new leads hear back even after closing time.",
     example: "A driver searching for a nearby repair shop can find your services, check opening hours and request an appointment from their phone.",
     message: "Hi, can I book an oil change for tomorrow?",
@@ -21,6 +29,10 @@ export const REGIONS = {
     featured: ["fort-haven", "flex-impressions", "blushe", "hg-garage", "mjkprints"],
   },
   ae: {
+    awayMessage: "Thanks for your reservation enquiry. Our team is offline. What day and time would you like, and for how many guests? We’ll confirm your table when we reopen.",
+    designExample: "For Nirvan Restaurant, we kept the route to a reservation close to the menu. A guest can look through the dishes on a phone and request a table while deciding where to eat.",
+    website: "Weblery designs websites for UAE businesses with SEO, AEO and GEO included. Help customers check your services, find opening times and request a booking.",
+    whatsapp: "Weblery builds WhatsApp automation for UAE businesses. Answer late enquiries, collect reservation requests and bring in your team when needed.",
     intro: "We design websites for Google and AI search, and automate WhatsApp so every enquiry gets a reply, even after business hours.",
     example: "A visitor searching for a restaurant in Dubai can find your menu, check opening times and message you to reserve a table.",
     message: "Hello, can I reserve a table for tomorrow night?",

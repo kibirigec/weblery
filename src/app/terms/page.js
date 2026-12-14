@@ -1,12 +1,18 @@
+import PageSchema from "@/app/components/PageSchema";
 import { Reveal } from "../components/Motion";
 import { MARKETS } from "@/config/markets";
-import { getMarket } from "@/lib/seo";
+import { getMarket, pageMetadata } from "@/lib/seo";
+
+export function generateMetadata() {
+  return pageMetadata("/terms");
+}
 
 export default async function TermsOfService() {
     const market = await getMarket();
     const { telephone, phoneLabel } = MARKETS[market];
     return (
         <article className="legal shell section">
+            <PageSchema path="/terms" />
             <Reveal><h1>
                 Terms of Service
             </h1></Reveal>

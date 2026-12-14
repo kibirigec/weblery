@@ -1,6 +1,9 @@
 import { cache } from "react";
 import { headers } from "next/headers";
 import { MARKETS, marketAlternates } from "../config/markets";
+import { pageInfo } from "../config/seo-pages";
+
+export const organizationId = "https://weblery.com/#organization";
 
 export const getMarket = cache(async () => {
   const requestHeaders = await headers();
@@ -8,33 +11,31 @@ export const getMarket = cache(async () => {
   return Object.hasOwn(MARKETS, market) ? market : "ug";
 });
 
-export async function pageMetadata({ title, description, path, image = "/social-preview.png", noindex = false }) {
-  const market = MARKETS[await getMarket()];
-  const url = `${market.origin}${path === "/" ? "" : path}`;
-  const homeTitles = {
-    "en-UG": "Website Design & WhatsApp Automation in Uganda",
-    "en-US": "Website Design & WhatsApp Automation for US Businesses",
-    "en-AE": "Website Design & WhatsApp Automation in the UAE",
+export async function pageMetadata(path, project) {
+  const key = await getMarket();
+  const market = MARKETS[key];
+  const page = pageInfo(path, key, project);
+  const url = marketAlternates(path)[market.language];
+  const host = (await headers()).get("host")?.split(":")[0];
+  const noindex = page.noindex || host?.endsWith(".workers.dev");
+  const title = `${page.title} | Weblery`;
+  const description = page.description;
+  const image = {
+    url: new URL(page.image || "/social-preview.png", market.origin).href,
+    alt: page.imageAlt || "Weblery website design and WhatsApp automation",
+    ...(!page.image && { width: 1200, height: 630 }),
   };
-  const fullTitle = `${path === "/" ? homeTitles[market.language] : title} | Weblery`;
   return {
-    title: { absolute: fullTitle }, description,
+    title: { absolute: title }, description,
     alternates: { canonical: url, ...(noindex ? {} : { languages: marketAlternates(path) }) },
     openGraph: {
-      type: "website", url, siteName: "Weblery", title: fullTitle, description,
-      locale: market.locale,
-      images: [{ url: new URL(image, market.origin).href, alt: `${title} — Weblery`, ...(image === "/social-preview.png" ? { width: 1200, height: 630 } : {}) }],
+      type: "website", url, siteName: "Weblery", title, description,
+      locale: market.locale, images: [image],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [new URL(image, market.origin).href] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     robots: noindex ? { index: false, follow: true } : {
       index: true, follow: true,
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     },
   };
-}
-
-export function breadcrumbs(origin, items) {
-  return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, path], index) => ({
-    "@type": "ListItem", position: index + 1, name, item: `${origin}${path === "/" ? "" : path}`,
-  })) };
 }

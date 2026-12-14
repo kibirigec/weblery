@@ -1,12 +1,18 @@
+import PageSchema from "@/app/components/PageSchema";
 import { Reveal } from "../components/Motion";
 import { MARKETS } from "@/config/markets";
-import { getMarket } from "@/lib/seo";
+import { getMarket, pageMetadata } from "@/lib/seo";
+
+export function generateMetadata() {
+  return pageMetadata("/privacy");
+}
 
 export default async function PrivacyPolicy() {
     const market = await getMarket();
     const { telephone, phoneLabel } = MARKETS[market];
     return (
         <article className="legal shell section">
+            <PageSchema path="/privacy" />
             <Reveal><h1>
                 Privacy Policy
             </h1></Reveal>

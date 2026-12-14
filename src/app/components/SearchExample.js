@@ -7,9 +7,9 @@ import { motion } from "motion/react";
 import { Reveal, Swap, useQuiet } from "./Motion";
 
 const modes = [
-  ["SEO", "Search results", "Search engines can match a specific page to what someone types.", Search],
-  ["AEO", "Direct answers", "A clear answer on your page gives an answer engine a passage it can use.", MessageCircleQuestion],
-  ["GEO", "AI recommendations", "Specific details help AI tools explain when your business might be a good fit.", BookOpen],
+  ["SEO", "Search results", "Search engine optimization helps people find the right page for a specific service or location.", Search],
+  ["AEO", "Direct answers", "Answer engine optimization puts a clear answer next to the question a customer might ask.", MessageCircleQuestion],
+  ["GEO", "AI recommendations", "Generative engine optimization gives AI tools specific facts they can use to explain when your business fits a customer’s needs.", BookOpen],
 ];
 
 const examples = {
@@ -33,8 +33,6 @@ const examples = {
 export default function SearchExample({ market, photo }) {
   const [active, setActive] = useState(0);
   const quiet = useQuiet();
-  const [, title, description, Icon] = modes[active];
-  const [query, heading, body] = examples[market][active];
   return <Reveal as="section" className="shell section search-story">
     <div>
       <h2>One business, three ways to find it.</h2>
@@ -44,19 +42,24 @@ export default function SearchExample({ market, photo }) {
           {name}
         </button>)}
       </div>
-      <Swap key={title} className="search-description">
-        <h3>{title}</h3><p>{description}</p>
-      </Swap>
+      {modes.map(([name, title, description], i) =>
+        <Swap key={name + (active === i)} className={i === active ? "search-description" : "search-inactive"}>
+          <h3>{title}</h3><p>{description}</p>
+        </Swap>
+      )}
     </div>
     <div className="search-visual">
-      <div className="search-window" aria-live="polite" aria-atomic="true">
+      <div className="search-window" aria-live="polite" aria-atomic="true" data-nosnippet="">
         <div className="search-caption"><Globe size={18} /> Illustrative example</div>
-        <Swap key={query}>
-          <div className="example-query"><Icon size={19} />{query}</div>
-          <Image src={photo} width={680} height={240} sizes="(max-width: 800px) 80vw, 39vw" alt="" />
-          <h3>{heading}</h3>
-          <p>{body}</p>
-        </Swap>
+        {examples[market].map(([query, heading, body], i) => {
+          const [name, , , Icon] = modes[i];
+          return <Swap key={name + (active === i)} className={i === active ? "search-result" : "search-inactive"}>
+            <div className="example-query"><Icon size={19} />{query}</div>
+            {i === active && <Image src={photo} width={680} height={240} sizes="(max-width: 800px) 80vw, 39vw" alt="" />}
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </Swap>;
+        })}
       </div>
     </div>
   </Reveal>;

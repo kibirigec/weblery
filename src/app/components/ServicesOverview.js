@@ -2,20 +2,20 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getMarket } from "@/lib/seo";
 import { REGIONS } from "@/config/regions";
-import { PROJECTS } from "@/config/projects";
+import { previewPath, publishedProjects } from "@/config/projects.mjs";
 import { Reveal } from "./Motion";
 import { Devices } from "./Devices";
 import Conversation from "./Conversation";
 
 export function example(market) {
   const slug = { ug: "fort-haven", us: "hg-garage", ae: "nirvan-restaurant" }[market];
-  return PROJECTS.find(project => project.slug === slug);
+  return publishedProjects.find(project => project.slug === slug);
 }
 
 export async function WebsiteExample() {
   const project = example(await getMarket());
   return <div className="service-scene web-scene">
-    <Devices client={project.client} desktop={project.gallery[0].src} mobile={project.gallery[1].src} />
+    <Devices client={project.client} desktop={previewPath(project.slug, "desktop")} mobile={previewPath(project.slug, "mobile")} />
   </div>;
 }
 

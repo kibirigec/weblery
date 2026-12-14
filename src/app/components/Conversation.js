@@ -28,7 +28,7 @@ export default function Conversation({ market, messages, photo }) {
       <span>WhatsApp example<small>After hours</small></span>
       <WhatsApp size={25} />
     </figcaption>
-    <div className="bubbles" aria-live="polite" aria-atomic="true">
+    <div className="bubbles" aria-live="polite" aria-atomic="true" data-nosnippet="">
       {lines.map((message, i) => <motion.p key={message}
         initial={false} viewport={{ once: true }}
         whileInView={quiet ? undefined : { y: [12, 0], scale: [0.94, 1], opacity: [0.1, 1] }}

@@ -9,14 +9,13 @@ import { Reveal } from "./Motion";
 import SearchExample from "./SearchExample";
 import { WorkRibbon } from "./Work";
 import Actions from "./Actions";
+import PageSchema from "./PageSchema";
 import FaqSection from "./FaqSection";
 import Closing from "./Closing";
 
 const content = {
   website: {
-    title: "Website design",
-    heading: "A website people can find.",
-    intro: "We design and build websites around the questions your customers ask. Every project includes SEO, AEO and GEO.",
+    heading: "Website design for search and AI.",
     subheading: "How we build for search.",
     steps: [
       ["Search engine optimization (SEO)", "We match each page to a customer need, write descriptive titles and connect related pages. We check mobile speed, redirects and the sitemap before launch."],
@@ -26,9 +25,7 @@ const content = {
     next: ["Explore WhatsApp automation", "/services/whatsapp-automation"],
   },
   whatsapp: {
-    title: "WhatsApp automation",
-    heading: "Still replying after hours.",
-    intro: "Give every new lead a useful first reply, even when the last person on your team has gone home.",
+    heading: "WhatsApp replies after hours.",
     subheading: "What happens after “Hi”?",
     steps: [
       ["Instant replies", "An AI assistant uses your approved information to answer questions about services, hours and pricing, even at night."],
@@ -46,15 +43,22 @@ export default async function ServiceDetail({ service }) {
   const market = await getMarket();
   const region = REGIONS[market];
   const website = service === "website";
-  const photo = example(market).image;
+  const project = example(market);
+  const questions = website ? SERVICE_FAQS.website : [...SERVICE_FAQS.whatsapp, {
+    id: "after-hours-message",
+    question: "What should an after-hours WhatsApp reply say?",
+    answer: `Say when a person will respond and ask for the details needed to help. For example, “${region.awayMessage}”`,
+  }];
+  const path = website ? "/services/website-design" : "/services/whatsapp-automation";
   return <>
+    <PageSchema path={path} />
     <Reveal as="header" className="page-intro shell">
-      <div className="page-label">{info.title}</div>
+      <Link href="/services" className="page-label">Our services</Link>
       <h1>{info.heading}</h1>
-      <p>{info.intro}</p>
+      <p>{region[service]}</p>
       <Actions interest={service} />
     </Reveal>
-    {website ? <WorkRibbon /> : <AfterHours photo={photo} />}
+    {website ? <WorkRibbon /> : <AfterHours photo={project.image} />}
     <section className="shell section split steps">
       <div>
         <div className="step-introduction">
@@ -71,20 +75,20 @@ export default async function ServiceDetail({ service }) {
       </div>
     </section>
     {website && <>
-      <SearchExample market={market} photo={photo} />
+      <SearchExample market={market} photo={project.image} />
       <section className="shell section services">
         <article>
           <WebsiteExample />
           <Reveal className="service-copy">
             <h2>Ready for the small screen.</h2>
-            <p>Try looking up your business with one hand on a phone. Can you read the price, find the right service and get in touch without zooming?</p>
+            <p>{region.designExample}</p>
             <p>We check those steps on mobile and desktop, test forms and booking links, and walk you through updating your pages.</p>
-            <Link className="text-link" href="/our-work">Explore our websites <ArrowUpRight /></Link>
+            <Link className="text-link" href={`/our-work/${project.slug}`}>See the {project.client} website <ArrowUpRight /></Link>
           </Reveal>
         </article>
       </section>
     </>}
-    <FaqSection items={SERVICE_FAQS[service]} />
+    <FaqSection path={path} items={questions} />
     <Closing interest={service} />
   </>;
 }
