@@ -41,8 +41,8 @@ button:disabled { cursor: wait; }
 .skip-link { position: fixed; z-index: 20; top: -100px; left: 24px; background: var(--ink); color: white; padding: 12px; }
 .skip-link:focus { top: 16px; }
 h1, h2, h3 { text-wrap: balance; line-height: 1.04; letter-spacing: -.065em; font-weight: 400; }
-h2 { font-size: clamp(40px,4.65vw,76px); }
-h3 { font-size: clamp(26px,2.6vw,42px); }
+h2, .step-introduction h1 { font-size: clamp(40px,4.65vw,76px); }
+h3, .steps article h2 { font-size: clamp(26px,2.6vw,42px); }
 .shell { width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; }
 .section { margin-bottom: var(--space); }
 .split { display: grid; grid-template-columns: .8fr 1.2fr; gap: 6vw; }

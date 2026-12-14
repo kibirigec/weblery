@@ -13,9 +13,11 @@ export const PLANNING_FAQS = [
   { id: "before-launch", question: "How can we check the experience before launch?", answer: "Try a complete enquiry on your phone. Find a service, open WhatsApp, ask an unexpected question and request a person. We check together what the customer sees and what reaches your team." },
 ];
 
+export const WEBSITE_SCOPE = "Weblery plans the pages, designs the mobile and desktop layouts, builds the site and tests the forms and links. Every website includes SEO, AEO and GEO. We agree on features such as reservations or online payments when we scope the work.";
+
 export const SERVICE_FAQS = {
   website: [
-    { id: "website-scope", question: "What is included in a new website?", answer: "Weblery plans the pages, designs the mobile and desktop layouts, builds the site and tests the forms and links. Every website includes SEO, AEO and GEO. We agree on features such as reservations or online payments when we scope the work." },
+    { id: "website-scope", question: "What is included in a new website?", answer: WEBSITE_SCOPE },
     { id: "search-differences", question: "What is the difference between SEO, AEO and GEO?", answer: "SEO helps someone find a page in search results. AEO makes a specific answer easy to extract from that page. GEO gives AI systems facts and examples they can use when comparing options or recommending a service. One well-written page can do all three." },
     { id: "ranking-guarantee", question: "Can you guarantee a first-place ranking or an AI mention?", answer: "No. Search engines and AI systems decide which sources appear. We make your pages easier to find and understand, and give readers clear answers they can act on." },
     { id: "redesign-links", question: "Will my existing links still work?", answer: "For a redesign, we map existing pages to their new locations. We keep useful URLs and redirect changed ones so visitors can still reach the right information." },

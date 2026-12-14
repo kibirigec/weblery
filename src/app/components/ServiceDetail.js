@@ -16,7 +16,6 @@ import Closing from "./Closing";
 
 const content = {
   website: {
-    heading: ["Website design", "for search and AI."],
     subheading: "How we build for search.",
     steps: [
       ["Search engine optimization (SEO)", "We match each page to a customer need, write descriptive titles and connect related pages. We check mobile speed, redirects and the sitemap before launch."],
@@ -44,6 +43,8 @@ export default async function ServiceDetail({ service }) {
   const market = await getMarket();
   const region = REGIONS[market];
   const website = service === "website";
+  const SectionHeading = website ? "h1" : "h2";
+  const StepHeading = website ? "h2" : "h3";
   const project = example(market);
   const questions = website ? SERVICE_FAQS.website : [...SERVICE_FAQS.whatsapp, {
     id: "after-hours-message",
@@ -54,19 +55,19 @@ export default async function ServiceDetail({ service }) {
   return <>
     <PageSchema path={path} />
     <PageIntro title={info.heading} label={<Link href="/services">Our services</Link>} actions={<Actions interest={service} />}>
-      {region[service]}
+      {!website && region.whatsapp}
     </PageIntro>
     {website ? <WorkRibbon /> : <AfterHours photo={project.image} />}
     <section className="shell section split steps">
       <div>
         <div className="step-introduction">
-          <h2>{info.subheading}</h2>
+          <SectionHeading>{info.subheading}</SectionHeading>
           {website ? <p className="step-intro">{region.example}</p> : <Handoff market={market} />}
         </div>
       </div>
       <div>
         {info.steps.map(([title, description]) => <Reveal as="article" key={title}>
-          <h3>{title}</h3>
+          <StepHeading>{title}</StepHeading>
           <p>{description}</p>
         </Reveal>)}
         <Link className="text-link" href={info.next[1]}>{info.next[0]} <ArrowUpRight /></Link>

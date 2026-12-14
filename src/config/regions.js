@@ -3,7 +3,7 @@ export const REGIONS = {
   ug: {
     awayMessage: "Thanks for asking about a stay. Our team is offline now. What date are you arriving, how many nights will you stay and how many guests are coming? We’ll confirm availability when we reopen.",
     designExample: "At Fort Haven, the question is whether a room suits the stay. Guests can check the amenities on their phones and start a reservation without going back to the homepage.",
-    website: "Weblery builds mobile-friendly websites for businesses in Uganda. We include SEO, AEO and GEO so customers can find your services and ask for a quote.",
+    website: "Explore Weblery’s website design work in Uganda, from mobile booking pages to online shops. See how we build SEO, AEO and GEO into each project.",
     whatsapp: "Weblery sets up WhatsApp automation for businesses in Uganda. Answer after-hours enquiries, collect booking details and pass requests to your team.",
     intro: "We design websites for Google and AI search, and automate WhatsApp replies to catch leads after hours.",
     example: "A guest searching for a weekend stay in Kampala can find your rooms, check the amenities and ask about availability in one tap.",
