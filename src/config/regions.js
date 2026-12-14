@@ -5,7 +5,7 @@ export const REGIONS = {
     designExample: "At Fort Haven, the question is whether a room suits the stay. Guests can check the amenities on their phones and start a reservation without going back to the homepage.",
     website: "We help businesses in Uganda turn searches into enquiries. Every site includes SEO, AEO and GEO, with a clear path to book or request a quote.",
     whatsapp: "Weblery sets up WhatsApp automation for businesses in Uganda. Answer after-hours enquiries, collect booking details and pass requests to your team.",
-    intro: "We design websites for Google and AI search, and automate WhatsApp replies to catch leads after hours.",
+    intro: "More customers from Google, AI search, and WhatsApp. We build the site that replies to your customers automatically, day and night.",
     example: "A guest searching for a weekend stay in Kampala can find your rooms, check the amenities and ask about availability in one tap.",
     message: "Hi, do you have a room for two this weekend?",
     reply: "Hi! I can check for you. Will you be arriving on Friday or Saturday?",
